@@ -2342,39 +2342,77 @@ function SINGLE_CHAR_SCRIPT.TerrasphereApplyEnemyEnchantments(owner, ownerChar, 
     applied[enchantment_id] = true
 end
 
+function SINGLE_CHAR_SCRIPT.TerrasphereOnBeatCycle(owner, ownerChar, context, args)
+    local enemy = context.User
+    local boost_id = args.StatusID
+    local boost = enemy:GetStatusEffect(boost_id)
+
+    -- Remove the status if dead or at end turn...
+    if args.Remove or enemy.Dead
+        or enemy.MemberTeam.MapFaction ~= RogueEssence.Dungeon.Faction.Foe then
+        if boost then
+            TASK:WaitTask(enemy:RemoveStatusEffect(boost_id))
+        end
+        return
+    end
+
+    local turn = _ZONE.CurrentMap.MapTurns
+    local on_beat = turn > 0 and turn % args.Turns == 0
+    if not on_beat then
+        if boost then
+            TASK:WaitTask(enemy:RemoveStatusEffect(boost_id))
+        end
+        return
+    end
+    if boost then return end
+
+    boost = RogueEssence.Dungeon.StatusEffect(boost_id)
+    boost:LoadFromData()
+    TASK:WaitTask(enemy:AddStatusEffect(nil, boost, false))
+end
+
 function SINGLE_CHAR_SCRIPT.TerrasphereHazer(owner, ownerChar, context, args)
     if context.User ~= nil then return end
+
     local data = EnemyEnchantmentRegistry:GetData(args.EnchantmentID)
     if args.Reset then
         data.Turns = 0
         data.LastMapTurn = nil
         return
     end
+
     local turn = _ZONE.CurrentMap.MapTurns
     if data.LastMapTurn == turn then return end
     data.LastMapTurn = turn
+
     data.Turns = (data.Turns or 0) + 1
     if data.Turns < args.Turns then return end
     data.Turns = 0
 
     local haze = _DATA:GetSkill("haze")
     local hit_effects = LUA_ENGINE:MakeList(haze.Data.OnHits:EnumerateInOrder())
-    local played = false
-    for member in luanet.each(_DATA.Save.ActiveTeam.Players) do
-        if not member.Dead then
-            if not played then
-                TASK:WaitTask(_DUNGEON:ProcessBattleFX(member, member, haze.HitboxAction.ActionFX))
-                TASK:WaitTask(_DUNGEON:ProcessBattleFX(member, member, haze.Data.HitFX))
-                played = true
-            end
-            local battle_context = RogueEssence.Dungeon.BattleContext(RogueEssence.Dungeon.BattleActionType.Trap)
-            battle_context.User = member
-            battle_context.Target = member
-            battle_context.Data = RogueEssence.Data.BattleData(haze.Data)
-            for effect in luanet.each(hit_effects) do
-                TASK:WaitTask(effect:Apply(owner, ownerChar, battle_context))
-            end
+    local animation_played = false
+
+    local function apply_haze(member)
+        if member.Dead then return end
+
+        if not animation_played then
+            TASK:WaitTask(_DUNGEON:ProcessBattleFX(member, member, haze.HitboxAction.ActionFX))
+            TASK:WaitTask(_DUNGEON:ProcessBattleFX(member, member, haze.Data.HitFX))
+            animation_played = true
         end
+
+        local battle_context = RogueEssence.Dungeon.BattleContext(RogueEssence.Dungeon.BattleActionType.Trap)
+        battle_context.User = member
+        battle_context.Target = member
+        battle_context.Data = RogueEssence.Data.BattleData(haze.Data)
+        for effect in luanet.each(hit_effects) do
+            TASK:WaitTask(effect:Apply(owner, ownerChar, battle_context))
+        end
+    end
+
+    for member in luanet.each(_DATA.Save.ActiveTeam.Players) do
+        apply_haze(member)
     end
 end
 

@@ -444,6 +444,24 @@
 "Released": true,
 "Comment": "",
 "SortOrder": 0
+},
+"terrasphere_on_beat_enemy": {
+"Name": {
+"DefaultText": "On Beat Cycle",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 0
+},
+"terrasphere_on_beat_enemy_boost": {
+"Name": {
+"DefaultText": "On Beat",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 0
 }
 }
 }

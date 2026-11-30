@@ -135,4 +135,37 @@ function group.HungerStrike(add)
   })
 end
 
+function group.OnBeat(add)
+  add({
+    rarity = EnchantmentRarity.Common,
+    id = "ON_BEAT_ENEMY",
+    name = "On Beat",
+    chance = 50,
+    turns = 5,
+    description = "Enemies deal {chance} more damage every {turns} {turns:plural:turn:turns}",
+    description_vars = { chance = { field = "chance", format = "percent", color = "Red" }, turns = { field = "turns", format = "number" } },
+    get_progress_texts = function(self)
+      local turn = _ZONE.CurrentMap and _ZONE.CurrentMap.MapTurns or 0
+      local remaining = self.turns - (turn % self.turns)
+      return { "Until active: " .. M_HELPERS.MakeColoredText(tostring(remaining), PMDColor.Cyan) }
+    end,
+    set_active_effects = function(self, active_effect, zone_context)
+      helpers.AddStatusHooks(active_effect, self.id, "terrasphere_on_beat_enemy")
+    end,
+  })
+end
+
+-- function group.GangUp(add)
+--   add({
+--     rarity = EnchantmentRarity.Common,
+--     id = "ON_BEAT_ENEMY",
+--     name = "ON_BEAT_ENEMY",
+--     description = "Enemies deal {chance} more damage every {turns} {turns:plural:turn:turns}",
+--     description_vars = { chance = { field = "chance", format = "percent" }, turns = { field = "turns", format = "number" } },
+--     set_active_effects = function(self, active_effect, zone_context)
+--       helpers.AddStatusHooks(active_effect, self.id, "terrasphere_on_beat_enemy")
+--     end,
+--   })
+-- end
+
 return group
