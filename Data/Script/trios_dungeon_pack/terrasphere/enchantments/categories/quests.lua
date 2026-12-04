@@ -143,7 +143,7 @@ local function CreateBountyQuest(config)
 
     description = "Defeat {amount} {Target}",
     description_vars = {
-      Target = { get = function(self) return _DATA:GetMonster(QuestRegistry:GetData(self)["bounty_target"]).Forms[0].FormName:ToLocal() end, format = "text", color = "LimeGreen2" },
+      Target = { get = function(self) return _DATA:GetMonster(QuestRegistry:GetData(self)["bounty_target"]).Forms[0].FormName:ToLocal() end, format = "text", color = PMDColor.LimeGreen2 },
       amount = { field = "amount", format = "number" },
     },
 

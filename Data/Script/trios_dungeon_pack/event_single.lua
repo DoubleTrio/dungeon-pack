@@ -2371,6 +2371,16 @@ function SINGLE_CHAR_SCRIPT.TerrasphereOnBeatCycle(owner, ownerChar, context, ar
     TASK:WaitTask(enemy:AddStatusEffect(nil, boost, false))
 end
 
+function SINGLE_CHAR_SCRIPT.TerrasphereWasteAway(owner, ownerChar, context, args)
+    if context.User ~= nil then return end
+
+    for member in luanet.each(_DATA.Save.ActiveTeam.Players) do
+        if not member.Dead then
+            TASK:WaitTask(member:DeductCharges(-1, args.Amount, true, true, true))
+        end
+    end
+end
+
 function SINGLE_CHAR_SCRIPT.TerrasphereHazer(owner, ownerChar, context, args)
     if context.User ~= nil then return end
 

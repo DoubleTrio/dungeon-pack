@@ -8,7 +8,7 @@ function group.HAX(add)
     name = "HAX",
     rarity = EnchantmentRarity.Common,
     description = "Enemies have an extra {crit} critical-hit chance",
-    description_vars = { crit = { value = 25, format = "percent", color = "Cyan" } },
+    description_vars = { crit = { value = 25, format = "percent", color = PMDColor.Cyan } },
     set_active_effects = function(self, active_effect, zone_context)
       helpers.AddStatusHooks(active_effect, self.id, "terrasphere_hax")
     end,
@@ -26,7 +26,7 @@ function group.Vampirism(add)
     end,
     description = "Enemies recover {healing} of the damage they deal as HP. This increases as the dungeon progresses.",
     description_vars = {
-      healing = { get = function(self) return self:get_healing_percent() end, format = "percent", color = "Red" },
+      healing = { get = function(self) return self:get_healing_percent() end, format = "percent", color = PMDColor.Red },
     },
     set_active_effects = function(self, active_effect, zone_context)
       helpers.AddStatusHooks(active_effect, self.id, "terrasphere_vampirism")
@@ -40,7 +40,7 @@ function group.Shortsighted(add)
     name = "Shortsighted",
     rarity = EnchantmentRarity.Common,
     description = "Your party's moves have {range} less range",
-    description_vars = { range = { value = 1, format = "number", color = "Red" } },
+    description_vars = { range = { value = 1, format = "number", color = PMDColor.Red } },
     set_active_effects = function(self, active_effect, zone_context)
       active_effect.OnMapStarts:Add(2,
         RogueEssence.Dungeon.SingleCharScriptEvent("AddEnchantmentStatus", Serpent.line({
@@ -58,7 +58,7 @@ function group.Longsighted(add)
     name = "Longsighted",
     rarity = EnchantmentRarity.Common,
     description = "The enemies' moves have {range} more range",
-    description_vars = { range = { value = 1, format = "number", color = "Red" } },
+    description_vars = { range = { value = 1, format = "number", color = PMDColor.Red } },
     set_active_effects = function(self, active_effect, zone_context)
       helpers.AddStatusHooks(active_effect, self.id, "terrasphere_longsighted")
     end,
@@ -143,7 +143,7 @@ function group.OnBeat(add)
     chance = 50,
     turns = 5,
     description = "Enemies deal {chance} more damage every {turns} {turns:plural:turn:turns}",
-    description_vars = { chance = { field = "chance", format = "percent", color = "Red" }, turns = { field = "turns", format = "number" } },
+    description_vars = { chance = { field = "chance", format = "percent", color = PMDColor.Red }, turns = { field = "turns", format = "number" } },
     get_progress_texts = function(self)
       local turn = _ZONE.CurrentMap and _ZONE.CurrentMap.MapTurns or 0
       local remaining = self.turns - (turn % self.turns)

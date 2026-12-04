@@ -1,16 +1,16 @@
 local registry = require 'trios_dungeon_pack.terrasphere.registry'
 require 'trios_dungeon_pack.terrasphere.enchantments.runtime'
 
-local items = require 'trios_dungeon_pack.terrasphere.enchantments.families.items'
-local survival = require 'trios_dungeon_pack.terrasphere.enchantments.families.survival'
-local choices = require 'trios_dungeon_pack.terrasphere.enchantments.families.choices'
-local party = require 'trios_dungeon_pack.terrasphere.enchantments.families.party'
-local combat = require 'trios_dungeon_pack.terrasphere.enchantments.families.combat'
-local economy = require 'trios_dungeon_pack.terrasphere.enchantments.families.economy'
-local exploration = require 'trios_dungeon_pack.terrasphere.enchantments.families.exploration'
-local type_master = require 'trios_dungeon_pack.terrasphere.enchantments.families.type_master'
-local tarot = require 'trios_dungeon_pack.terrasphere.enchantments.families.tarot'
-local quests = require 'trios_dungeon_pack.terrasphere.enchantments.families.quests'
+local items = require 'trios_dungeon_pack.terrasphere.enchantments.categories.items'
+local survival = require 'trios_dungeon_pack.terrasphere.enchantments.categories.survival'
+local choices = require 'trios_dungeon_pack.terrasphere.enchantments.categories.choices'
+local party = require 'trios_dungeon_pack.terrasphere.enchantments.categories.party'
+local combat = require 'trios_dungeon_pack.terrasphere.enchantments.categories.combat'
+local economy = require 'trios_dungeon_pack.terrasphere.enchantments.categories.economy'
+local exploration = require 'trios_dungeon_pack.terrasphere.enchantments.categories.exploration'
+local type_master = require 'trios_dungeon_pack.terrasphere.enchantments.categories.type_master'
+local tarot = require 'trios_dungeon_pack.terrasphere.enchantments.categories.tarot'
+local quests = require 'trios_dungeon_pack.terrasphere.enchantments.categories.quests'
 
 registry.add(EnchantmentRegistry, choices.MysteryEnchant)
 registry.add(EnchantmentRegistry, choices.TwoForOne)

@@ -19,7 +19,7 @@ TheBubble = add({
   description_vars = {
     Bubble = { get = function(self) return M_HELPERS.GetItemName("terrasphere_bubble") end, format = "text" },
     Interest = { get = function(self) return math.ceil(self.interest * 100) end, format = "percent" },
-    Loss = { get = function(self) return math.ceil(self.loss * 100) end, format = "percent", color = "Red" },
+    Loss = { get = function(self) return math.ceil(self.loss * 100) end, format = "percent", color = PMDColor.Red },
     Money = { get = function(self) return PMDSpecialCharacters.Money end, format = "text" },
     pop_increase = { field = "pop_increase", format = "percent" },
   },
@@ -63,7 +63,7 @@ TravelingMerchant = add({
   
   description = "{Name} will join your journey until the next checkpoint. You can buy items or sell your entire inventory while they're with you",
   description_vars = {
-    Name = { get = function(self) return _DATA:GetMonster("kecleon").Forms[0].FormName:ToLocal() end, format = "text", color = "Cyan" },
+    Name = { get = function(self) return _DATA:GetMonster("kecleon").Forms[0].FormName:ToLocal() end, format = "text", color = PMDColor.Cyan },
   },
   get_progress_texts = function(self)
   end,

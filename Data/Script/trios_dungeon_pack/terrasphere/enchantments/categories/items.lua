@@ -12,7 +12,6 @@ ExpandedSatchel = add({
   description_vars = {
     BagIncrease = { field = "bag_increase", format = "number" },
   },
-  keywords = { "BAG_SIZE" },
   offer_time = "beginning",
 
   apply = function(self)
@@ -266,9 +265,9 @@ PandorasItems = add({
   id = "PANDORAS_ITEMS",
   description = "Gain {amount} random {Equipment}, {Orb}, and {Apricorn}. At the start of each floor, any non-held items are randomized (except food, loots, shards, and treasures)",
   description_vars = {
-    Equipment = { value = "equipment", format = "text", color = "Pink" },
-    Orb = { value = "orb", format = "text", color = "Pink" },
-    Apricorn = { value = "apricorn", format = "text", color = "Pink" },
+    Equipment = { value = "equipment", format = "text", color = PMDColor.Pink },
+    Orb = { value = "orb", format = "text", color = PMDColor.Pink },
+    Apricorn = { value = "apricorn", format = "text", color = PMDColor.Pink },
     amount = { field = "amount", format = "number" },
   },
   offer_time = "beginning",
@@ -336,7 +335,7 @@ SupplyDrop = add({
   -- group = ENCHANTMENT_TYPES.items,
   description = "After each checkpoint, gain a random supply drop containing {Items}",
   description_vars = {
-    Items = { value = "essential items", format = "text", color = "Yellow" },
+    Items = { value = "essential items", format = "text", color = PMDColor.Yellow },
   },
   offer_time = "beginning",
 
@@ -530,8 +529,8 @@ YourAWizard = add({
   description = "Gain {stack} {stack:plural:stack:stacks} of {amount} random {Wands}. Then select a party member. That member will gain {percent} special attack boost for each unique {Wand} in your inventory",
   description_vars = {
     percent = { field = "percent", format = "percent" },
-    Wands = { get = function(self) return self.amount == 1 and "wand" or "wands" end, format = "text", color = "Pink" },
-    Wand = { value = "wand", format = "text", color = "Pink" },
+    Wands = { get = function(self) return self.amount == 1 and "wand" or "wands" end, format = "text", color = PMDColor.Pink },
+    Wand = { value = "wand", format = "text", color = PMDColor.Pink },
     stack = { field = "stack", format = "number" },
     amount = { field = "amount", format = "number" },
   },
@@ -634,7 +633,7 @@ PlantYourSeeds = add({
   id = "PLANT_YOUR_SEEDS",
   description = "Gain {amount} random {Seeds}. At the start of each floor, if you have at least {minimum} non-held {minimum:plural:seed:seeds}, lose all of them and gain {money} for each seed",
   description_vars = {
-    Seeds = { get = function(self) return self.amount == 1 and "seed" or "seeds" end, format = "text", color = "Pink" },
+    Seeds = { get = function(self) return self.amount == 1 and "seed" or "seeds" end, format = "text", color = PMDColor.Pink },
     money = { field = "money", format = "money", space = true },
     amount = { field = "amount", format = "number" },
     minimum = { field = "minimum", format = "number" },
@@ -715,8 +714,8 @@ StackOfPlates = add({
   id = "STACK_OF_PLATES",
   description = "Gain {amount} random type {Plates}. Then select a {Plate} from a choice of {choice} ",
   description_vars = {
-    Plates = { get = function(self) return self.amount == 1 and "plate" or "plates" end, format = "text", color = "Pink" },
-    Plate = { value = "plate", format = "text", color = "Pink" },
+    Plates = { get = function(self) return self.amount == 1 and "plate" or "plates" end, format = "text", color = PMDColor.Pink },
+    Plate = { value = "plate", format = "text", color = PMDColor.Pink },
     amount = { field = "amount", format = "number" },
     choice = { field = "choice", format = "number" },
   },

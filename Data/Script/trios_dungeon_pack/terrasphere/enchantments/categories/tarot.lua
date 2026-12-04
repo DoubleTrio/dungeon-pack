@@ -13,7 +13,7 @@ TarotCards = add({
   description_vars = {
     Apricorn = { get = function(self) return M_HELPERS.GetItemName("apricorn_purple") end, format = "text" },
     Psychic = { get = function(self) return _DATA:GetElement("psychic"):GetIconName() end, format = "text" },
-    Party = { value = "active party", format = "text", color = "Yellow" },
+    Party = { value = "active party", format = "text", color = PMDColor.Yellow },
   },
   offer_time = "beginning",
   get_progress_texts = function(self)

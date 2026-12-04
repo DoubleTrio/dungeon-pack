@@ -230,7 +230,7 @@ Protagonist = add({
   boost = 20,
   description = "The {Leader} takes reduced damage from enemies and deals increased damage",
   description_vars = {
-    Leader = { value = "active leader", format = "text", color = "Yellow" },
+    Leader = { value = "active leader", format = "text", color = PMDColor.Yellow },
   },
   offer_time = "beginning",
   set_active_effects = function(self, active_effect, zone_context)
@@ -455,7 +455,7 @@ Puppeteer = add({
   description_vars = {
     Apricorn = { get = function(self) return M_HELPERS.GetItemName("apricorn_black") end, format = "text" },
     Ghost = { get = function(self) return _DATA:GetElement("ghost"):GetIconName() end, format = "text" },
-    Party = { value = "active party", format = "text", color = "Yellow" },
+    Party = { value = "active party", format = "text", color = PMDColor.Yellow },
   },
   offer_time = "beginning",
   get_progress_texts = function(self)

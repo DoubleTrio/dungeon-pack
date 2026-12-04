@@ -12,7 +12,7 @@ HandsTied = add({
   description = "Gain {gold_amount}. The team cannot use {Items} until the next checkpoint",
   description_vars = {
     gold_amount = { field = "gold_amount", format = "money", space = true },
-    Items = { value = "items", format = "text", color = "SkyBlue" },
+    Items = { value = "items", format = "text", color = PMDColor.SkyBlue },
   },
 
   set_active_effects = function(self, active_effect, zone_context)
@@ -46,8 +46,6 @@ Tempo = add({
   description_vars = {
     Count = { field = "count", format = "number" },
   },
-  keywords = { "ACTIVE_PARTY" },
-
   get_progress_texts = function(self)
     return {
       string.format("Enemies Defeated: %s/%s",
@@ -55,8 +53,6 @@ Tempo = add({
         descriptions.Number(self.count))
     }
   end,
-
-
   set_active_effects = function(self, active_effect, zone_context)
     local data = EnchantmentRegistry:GetData(self)
     data["defeated_enemies"] = data["defeated_enemies"] or 0

@@ -40,7 +40,7 @@ Ravenous = add({
   -- group = ENCHANTMENT_TYPES.items,
   description = "Choose a team member. That member deals {Damage} the hungrier they are. At very low hunger, that member has a chance to be confused",
   description_vars = {
-    Damage = { value = "more damage", format = "text", color = "Yellow" },
+    Damage = { value = "more damage", format = "text", color = PMDColor.Yellow },
   },
   offer_time = "beginning",
   get_progress_texts = function(self)
@@ -74,7 +74,7 @@ Avenger = add({
   -- group = ENCHANTMENT_TYPES.items,
   description = "Choose a team member. That member deals {Damage} the more members that are fainted in the party",
   description_vars = {
-    Damage = { value = "more damage", format = "text", color = "Yellow" },
+    Damage = { value = "more damage", format = "text", color = PMDColor.Yellow },
   },
   offer_time = "beginning",
   get_progress_texts = function(self)
@@ -176,7 +176,7 @@ DoubleUp = add({
   damage_reduction = 60,
   description = "Choose a team member. Their moves will strike twice as much but deal {damage_reduction} less damage per hit",
   description_vars = {
-    damage_reduction = { field = "damage_reduction", format = "percent", color = "Red" },
+    damage_reduction = { field = "damage_reduction", format = "percent", color = PMDColor.Red },
   },
   offer_time = "beginning",
   get_progress_texts = function(self)
@@ -209,7 +209,7 @@ PrimalMemory = add({
   amount = 2,
   description = "Choose a team member. That member can now remember any {Moves}. Gain {amount} {RecallBox}",
   description_vars = {
-    Moves = { value = "egg moves", format = "text", color = "Yellow" },
+    Moves = { value = "egg moves", format = "text", color = PMDColor.Yellow },
     RecallBox = { get = function(self) return M_HELPERS.GetItemName("machine_recall_box") end, format = "text" },
     amount = { field = "amount", format = "number" },
   },
@@ -344,7 +344,7 @@ EliteTutoring = add({
   amount = 1,
   description = "Choose a team member. That member can now remember any {Moves}. Gain {amount} {RecallBox}",
   description_vars = {
-    Moves = { value = "tutoring moves", format = "text", color = "Yellow" },
+    Moves = { value = "tutoring moves", format = "text", color = PMDColor.Yellow },
     RecallBox = { get = function(self) return M_HELPERS.GetItemName("machine_recall_box") end, format = "text" },
     amount = { field = "amount", format = "number" },
   },
@@ -386,8 +386,8 @@ Marksman = add({
   -- group = ENCHANTMENT_TYPES.items,
   description = "Choose a team member. When that member hits an enemy, that enemy is {Marked}. {CapitalMarked} enemies take {increased_damage_percent} more damage from all sources. Only one enemy can be {ExistingLimitText} at a time",
   description_vars = {
-    Marked = { value = "marked", format = "text", color = "Blue" },
-    CapitalMarked = { value = "Marked", format = "text", color = "Blue" },
+    Marked = { value = "marked", format = "text", color = PMDColor.Blue },
+    CapitalMarked = { value = "Marked", format = "text", color = PMDColor.Blue },
     increased_damage_percent = { field = "increased_damage_percent", format = "percent" },
     ExistingLimitText = { value = 1, format = "percent" },
   },
@@ -451,7 +451,7 @@ GlassCannon = add({
   description = "Choose a team member. That member will deal {attack_boost} more damage but take {defense_drop} more damage",
   description_vars = {
     attack_boost = { field = "attack_boost", format = "percent" },
-    defense_drop = { field = "defense_drop", format = "percent", color = "Red" },
+    defense_drop = { field = "defense_drop", format = "percent", color = PMDColor.Red },
   },
   offer_time = "beginning",
   get_progress_texts = function(self)
@@ -487,7 +487,7 @@ Sponge = add({
   description = "Choose a team member. That member will take {defense_drop} less damage but deal {attack_boost} less damage",
   description_vars = {
     defense_drop = { field = "defense_drop", format = "percent" },
-    attack_boost = { field = "attack_boost", format = "percent", color = "Red" },
+    attack_boost = { field = "attack_boost", format = "percent", color = PMDColor.Red },
   },
   offer_time = "beginning",
   get_progress_texts = function(self)
@@ -555,7 +555,7 @@ MonoMoves = add({
   attack_boost = 35,
   description = "Choose a team member. If all their moves are the {SameType}, that member deals {attack_boost} more damage",
   description_vars = {
-    SameType = { value = "same type", format = "text", color = "Yellow" },
+    SameType = { value = "same type", format = "text", color = PMDColor.Yellow },
     attack_boost = { field = "attack_boost", format = "percent" },
   },
   offer_time = "beginning",

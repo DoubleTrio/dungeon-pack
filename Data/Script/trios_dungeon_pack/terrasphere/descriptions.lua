@@ -1,13 +1,12 @@
+require 'trios_dungeon_pack.helpers'
+
 local descriptions = {}
 
 function descriptions.Number(value, color)
-  assert(type(value) == "number", "Description value must be a number")
   return M_HELPERS.MakeColoredText(tostring(value), color or PMDColor.Cyan)
 end
 
 function descriptions.Format(definition)
-  if definition.description == nil then return "" end
-
   local values = {}
   return (definition.description:gsub("{([^{}]+)}", function(token)
     local name, singular, plural = token:match("^([%w_]+):plural:([^:]+):([^:]+)$")
@@ -40,7 +39,7 @@ function descriptions.Format(definition)
       assert(type(value) == "number", label .. " needs a numeric plural count")
       return value == 1 and singular or plural
     end
-    local color = variable.color and assert(PMDColor[variable.color], label .. " has an unknown color")
+    local color = variable.color
     if format == "text" then
       return color and M_HELPERS.MakeColoredText(value, color) or value
     elseif format == "number" then

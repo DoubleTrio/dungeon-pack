@@ -117,7 +117,7 @@ function checkpoint.SelectEnemyEnchantment()
   local rows
   if ENEMY_ENCHANTMENT_TESTING then
     rows = {
-      {EnemyEnchantmentRegistry:Get("ON_BEAT_ENEMY"), EnemyEnchantmentRegistry:Get("HAX_ENEMY"), EnemyEnchantmentRegistry:Get("TACTICAL_ENEMY")},
+      {EnemyEnchantmentRegistry:Get("WASTE_AWAY_ENEMY"), EnemyEnchantmentRegistry:Get("HAX_ENEMY"), EnemyEnchantmentRegistry:Get("TACTICAL_ENEMY")},
       { EnemyEnchantmentRegistry:Get("STATS_PADDING_ENEMY"), EnemyEnchantmentRegistry:Get("SHORTSIGHTED_ENEMY"), EnemyEnchantmentRegistry:Get("LONGSIGHTED_ENEMY") },
     }
   else

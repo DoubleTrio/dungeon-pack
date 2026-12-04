@@ -7,8 +7,6 @@ SightSeer = add({
   tags = { "exploration" },
   name = "Sightseer",
   id = "SIGHTSEER",
-
-  
   description = "A traveling escort will join your party as a guest until the next checkpoint. If they make it to the next checkpoint, you'll receive a reward",
 
   get_progress_texts = function(self)
