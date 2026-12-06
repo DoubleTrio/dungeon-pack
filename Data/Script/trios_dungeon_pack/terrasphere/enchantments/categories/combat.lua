@@ -271,4 +271,60 @@ DraconianDefience = add({
 
 end
 
+function group.Marksman(add)
+  Marksman = add({
+    rarity = EnchantmentRarity.Common,
+    tags = { "characters" },
+    id = "MARKSMAN",
+    name = "Marksman",
+    damage_bonus = 50,
+    turns = 20,
+    max = 1,
+    description = "Choose a party member. When that member damages an enemy, mark them for {turns} turns to deal {damage_bonus} more damage (Note only {max} {max:plural:enemy:enemies} can be marked at a time)",
+    description_vars = {
+      turns = { field = "turns", format = "number", color = PMDColor.Cyan },
+      max = { field = "max", format = "number", color = PMDColor.Cyan },
+      damage_bonus = { field = "damage_bonus", format = "percent", color = PMDColor.Cyan },
+    },
+    get_progress_texts = function(self)
+      local character = FindCharacterWithEnchantment(self.id)
+      if not character then return {} end
+      return { "Assigned to: " .. character:GetDisplayName(true) }
+    end,
+    apply = function(self)
+      AssignEnchantmentToCharacter(self)
+    end,
+    set_active_effects = function(self, active_effect, zone_context)
+      active_effect.OnMapStarts:Add(2,
+        RogueEssence.Dungeon.SingleCharScriptEvent("AddEnchantmentStatus", Serpent.line({
+          StatusID = "terrasphere_marksman", EnchantmentID = self.id
+        })))
+    end,
+  })
+end
+
+function group.FreezeTag(add)
+  FreezeTag = add({
+    rarity = EnchantmentRarity.Common,
+    tags = { "characters" },
+    id = "FREEZE_TAG",
+    name = "Freeze Tag",
+    description = "Choose a party member. That member's physical attack will freeze that target, and that target cannot be frozen until they tag another Pokémon",
+    apply = function(self)
+      AssignEnchantmentToCharacter(self)
+    end,
+    get_progress_texts = function(self)
+      local character = FindCharacterWithEnchantment(self.id)
+      if not character then return {} end
+      return { "Assigned to: " .. character:GetDisplayName(true) }
+    end,
+    set_active_effects = function(self, active_effect, zone_context)
+      active_effect.OnMapStarts:Add(2,
+        RogueEssence.Dungeon.SingleCharScriptEvent("AddEnchantmentStatus", Serpent.line({
+          StatusID = "terrasphere_freeze_tag", EnchantmentID = self.id
+        })))
+    end,
+  })
+end
+
 return group

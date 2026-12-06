@@ -3,6 +3,7 @@ require 'trios_dungeon_pack.terrasphere.enemy_enchantments.runtime'
 local combat = require 'trios_dungeon_pack.terrasphere.enemy_enchantments.categories.combat'
 local survival = require 'trios_dungeon_pack.terrasphere.enemy_enchantments.categories.survival'
 local items = require 'trios_dungeon_pack.terrasphere.enemy_enchantments.categories.items'
+local exploration = require 'trios_dungeon_pack.terrasphere.enemy_enchantments.categories.exploration'
 local testing = require 'trios_dungeon_pack.terrasphere.enemy_enchantments.categories.testing'
 
 registry.add(EnemyEnchantmentRegistry, combat.HAX)
@@ -15,6 +16,8 @@ registry.add(EnemyEnchantmentRegistry, combat.Hazer)
 registry.add(EnemyEnchantmentRegistry, combat.OnBeat)
 registry.add(EnemyEnchantmentRegistry, combat.HungerStrike)
 registry.add(EnemyEnchantmentRegistry, survival.WasteAway)
+registry.add(EnemyEnchantmentRegistry, exploration.Obfuscation)
+registry.add(EnemyEnchantmentRegistry, combat.InYourWalls)
 registry.add(EnemyEnchantmentRegistry, items.ContractedSatchel)
 registry.add(EnemyEnchantmentRegistry, testing.Test2)
 registry.add(EnemyEnchantmentRegistry, testing.Test3)

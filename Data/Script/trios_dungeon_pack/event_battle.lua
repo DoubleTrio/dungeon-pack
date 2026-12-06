@@ -1,6 +1,7 @@
 require 'trios_dungeon_pack.helpers'
 require 'trios_dungeon_pack.terrasphere.enchantments.enchants'
 
+local Guid = luanet.import_type('System.Guid')
 StackType = luanet.import_type('RogueEssence.Dungeon.StackState')
 DamageDealtType = luanet.import_type('PMDC.Dungeon.DamageDealt')
 TotalDamageDealtType = luanet.import_type('PMDC.Dungeon.TotalDamageDealt')
@@ -1488,4 +1489,32 @@ function BATTLE_SCRIPT.EnemyVampirism(owner, ownerChar, context, args)
   local HPDrainEvent = luanet.import_type('PMDC.Dungeon.HPDrainEvent')
   local drain = HPDrainEvent(100 / percent)
   TASK:WaitTask(drain:Apply(owner, ownerChar, context))
+end
+
+function BATTLE_SCRIPT.TerrasphereMarksman(owner, ownerChar, context, args)
+  if context.User.MemberTeam ~= _DUNGEON.ActiveTeam then return end
+  local target = context.Target
+  if target.Dead or target.MemberTeam.MapFaction ~= RogueEssence.Dungeon.Faction.Foe then return end
+  if context:GetContextStateInt(luanet.ctype(DamageDealtType), 0) <= 0 then return end
+
+  local status_id = "terrasphere_marked"
+  if target:GetStatusEffect(status_id) then return end
+
+  local user_data = LTBL(context.User)
+  if not user_data.MarksmanID then
+    user_data.MarksmanID = Guid.NewGuid():ToString()
+  end
+
+  local characters = LUA_ENGINE:MakeList(_ZONE.CurrentMap:IterateCharacters())
+  for character in luanet.each(characters) do
+    if not character.Dead and character:GetStatusEffect(status_id)
+      and LTBL(character).MarkedBy == user_data.MarksmanID then return end
+  end
+
+  local status = RogueEssence.Dungeon.StatusEffect(status_id)
+  status:LoadFromData()
+  TASK:WaitTask(target:AddStatusEffect(context.User, status, true))
+  if target:GetStatusEffect(status_id) then
+    LTBL(target).MarkedBy = user_data.MarksmanID
+  end
 end

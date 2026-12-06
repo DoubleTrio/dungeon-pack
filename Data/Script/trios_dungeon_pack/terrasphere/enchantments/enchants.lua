@@ -19,6 +19,8 @@ registry.add(EnchantmentRegistry, combat.DraconianDefience)
 registry.add(EnchantmentRegistry, combat.HandsTied)
 registry.add(EnchantmentRegistry, combat.Rationalize)
 registry.add(EnchantmentRegistry, combat.Tempo)
+registry.add(EnchantmentRegistry, combat.Marksman)
+registry.add(EnchantmentRegistry, combat.FreezeTag)
 
 registry.add(EnchantmentRegistry, economy.LooseChange)
 registry.add(EnchantmentRegistry, economy.RainingGold)
@@ -28,6 +30,7 @@ registry.add(EnchantmentRegistry, economy.TravelingMerchant)
 registry.add(EnchantmentRegistry, economy.TreasureHunt)
 
 registry.add(EnchantmentRegistry, exploration.SightSeer)
+registry.add(EnchantmentRegistry, exploration.Illuminate)
 
 registry.add(EnchantmentRegistry, items.BerryNutritious)
 registry.add(EnchantmentRegistry, items.ExpandedSatchel)

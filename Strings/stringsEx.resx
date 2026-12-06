@@ -206,7 +206,7 @@
     <value>{0} can freeze tag targets and cannot be frozen!</value>
   </data>
   <data name="MSG_FREEZE_TAGGER_END" xml:space="preserve">
-    <value>{0} can no longer freeze tag targets and can be frozen again!</value>
+    <value>{0} can no longer tag targets and can be frozen again!</value>
   </data>
   <data name="MSG_FREEZE_TAGGER_FREEZE_ATTEMPT" xml:space="preserve">
     <value>{0} cannot be frozen again until they tag another target!</value>
@@ -285,5 +285,11 @@
   </data>
   <data name="MSG_CRITICAL_SUCCESS_START" xml:space="preserve">
     <value>{0} is feeling lucky!</value>
+  </data>
+  <data name="MSG_TERRASPHERE_MARKED_START" xml:space="preserve">
+    <value>{0} has been marked!</value>
+  </data>
+  <data name="MSG_TERRASPHERE_MARKED_END" xml:space="preserve">
+    <value>{0} is no longer marked!</value>
   </data>
 </root>

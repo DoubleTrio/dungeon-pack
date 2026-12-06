@@ -376,35 +376,6 @@ EliteTutoring = add({
 })
 
 
--- When an enemy is hit. Only 1 enemy can be marked at a time.
-Marksman = add({
-  rarity = EnchantmentRarity.Common,
-  tags = { "characters" },
-  increased_damage_percent = 25,
-  name = "Marksman",
-  id = "MARKSMAN",
-  -- group = ENCHANTMENT_TYPES.items,
-  description = "Choose a team member. When that member hits an enemy, that enemy is {Marked}. {CapitalMarked} enemies take {increased_damage_percent} more damage from all sources. Only one enemy can be {ExistingLimitText} at a time",
-  description_vars = {
-    Marked = { value = "marked", format = "text", color = PMDColor.Blue },
-    CapitalMarked = { value = "Marked", format = "text", color = PMDColor.Blue },
-    increased_damage_percent = { field = "increased_damage_percent", format = "percent" },
-    ExistingLimitText = { value = 1, format = "percent" },
-  },
-
-  set_active_effects = function(self, active_effect, zone_context)
-    active_effect.OnMapStarts:Add(2,
-      RogueEssence.Dungeon.SingleCharScriptEvent("AddEnchantmentStatus", Serpent.line({
-        StatusID = "terrasphere_marksman",
-        EnchantmentID = self.id
-      })))
-  end,
-  offer_time = "beginning",
-  apply = function(self)
-    AssignEnchantmentToCharacter(self)
-  end
-})
-
 FeelTheBurn = add({
   rarity = EnchantmentRarity.Common,
   tags = { "characters" },

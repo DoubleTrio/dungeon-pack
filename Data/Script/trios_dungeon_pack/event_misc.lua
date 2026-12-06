@@ -49,11 +49,32 @@ end
 
 REFRESH_SCRIPT = {}
 
+function REFRESH_SCRIPT.TerrasphereAdjustVision(owner, ownerChar, character, args)
+    if args.ApplyToEnemies then
+        if character.MemberTeam.MapFaction ~= RogueEssence.Dungeon.Faction.Foe then return end
+    elseif character.MemberTeam ~= _DUNGEON.ActiveTeam then
+        return
+    end
+
+    local function adjust_radius(radius, dims)
+        if radius < 0 then
+            if args.Amount >= 0 then return radius end
+            radius = math.min(dims.X, dims.Y)
+        end
+        return math.max(0, radius + args.Amount)
+    end
+
+    local tile_radius = character:GetTileSightRadius()
+    character.TileSightRadius = adjust_radius(tile_radius, character:GetTileSightDims())
+    character.CharSightRadius = adjust_radius(character:GetCharSightRadius(), character:GetCharSightDims())
+
+    print(string.format("Tile Sight: tile sight radius %d -> %d", tile_radius, character.TileSightRadius))
+end
+
 function REFRESH_SCRIPT.ShopperRefresh(owner, ownerChar, character, args)
   local rate = args.Rate or 10
 
   if character == _DUNGEON.ActiveTeam.Leader then
-    print("Applying SHOPPER refresh")
     local shop_gen_state = PMDC.Dungeon.ShopModGenState(rate) 
     local misc_event = PMDC.Dungeon.MiscEvent(shop_gen_state)
     misc_event:Apply(owner, ownerChar, character)

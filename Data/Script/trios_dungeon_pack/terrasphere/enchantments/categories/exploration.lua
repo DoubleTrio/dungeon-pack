@@ -1,6 +1,31 @@
 local EnchantmentRarity = require 'trios_dungeon_pack.terrasphere.enchantments.rarities'
 local group = {}
 
+function group.Illuminate(add)
+  Illuminate = add({
+    rarity = EnchantmentRarity.Common,
+    tags = { "exploration" },
+    id = "ILLUMINATE",
+    name = "Illuminate",
+    radius = 1,
+    enemy_reduction = 1,
+    description = "Your party's vision is increased by {radius} tiles, and enemies' vision is reduced by {enemy_reduction} tile",
+    description_vars = {
+      radius = { field = "radius", format = "number", color = PMDColor.Cyan },
+      enemy_reduction = { field = "enemy_reduction", format = "number", color = PMDColor.Cyan },
+    },
+    set_active_effects = function(self, active_effect, zone_context)
+      active_effect.OnRefresh:Add(6,
+        RogueEssence.Dungeon.RefreshScriptEvent("TerrasphereAdjustVision",
+          Serpent.line({ Amount = self.radius })))
+
+      active_effect.OnRefresh:Add(6,
+        RogueEssence.Dungeon.RefreshScriptEvent("TerrasphereAdjustVision",
+          Serpent.line({ Amount = -self.enemy_reduction, ApplyToEnemies = true })))
+    end,
+  })
+end
+
 function group.SightSeer(add)
 SightSeer = add({
   rarity = EnchantmentRarity.Common,

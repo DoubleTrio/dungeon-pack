@@ -117,7 +117,7 @@ function checkpoint.SelectEnemyEnchantment()
   local rows
   if ENEMY_ENCHANTMENT_TESTING then
     rows = {
-      {EnemyEnchantmentRegistry:Get("WASTE_AWAY_ENEMY"), EnemyEnchantmentRegistry:Get("HAX_ENEMY"), EnemyEnchantmentRegistry:Get("TACTICAL_ENEMY")},
+      {EnemyEnchantmentRegistry:Get("IN_YOUR_WALLS_ENEMY"), EnemyEnchantmentRegistry:Get("HAX_ENEMY"), EnemyEnchantmentRegistry:Get("TACTICAL_ENEMY")},
       { EnemyEnchantmentRegistry:Get("STATS_PADDING_ENEMY"), EnemyEnchantmentRegistry:Get("SHORTSIGHTED_ENEMY"), EnemyEnchantmentRegistry:Get("LONGSIGHTED_ENEMY") },
     }
   else
@@ -527,8 +527,8 @@ function checkpoint.ChestInteraction(obj, activator)
     table.insert(enchantments[row], enchantment)
   end
   -- Fixed initial offers for testing.
-  enchantments[1][1] = EnchantmentRegistry._registry[ExitStrategy.id]
-  enchantments[1][2] = EnchantmentRegistry._registry[HealingWaters.id]
+  enchantments[1][1] = EnchantmentRegistry._registry[Marksman.id]
+  enchantments[1][2] = EnchantmentRegistry._registry[FreezeTag.id]
   enchantments[1][3] = EnchantmentRegistry._registry[ShockValue.id]
   -- enchantments[1][2] = EnchantmentRegistry._registry[DoubleUp.id]
   -- enchantments[1][3] = EnchantmentRegistry._registry[ComboChain.id]

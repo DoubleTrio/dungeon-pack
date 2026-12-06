@@ -121,10 +121,10 @@
 },
 "terrasphere_marked": {
 "Name": {
-"DefaultText": "",
+"DefaultText": "Target",
 "LocalTexts": {}
 },
-"Released": false,
+"Released": true,
 "Comment": "",
 "SortOrder": 0
 },
@@ -457,6 +457,15 @@
 "terrasphere_on_beat_enemy_boost": {
 "Name": {
 "DefaultText": "On Beat",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 0
+},
+"terrasphere_marksman": {
+"Name": {
+"DefaultText": "Marksman",
 "LocalTexts": {}
 },
 "Released": true,
