@@ -6,6 +6,7 @@ local items = require 'trios_dungeon_pack.terrasphere.enemy_enchantments.categor
 local exploration = require 'trios_dungeon_pack.terrasphere.enemy_enchantments.categories.exploration'
 local testing = require 'trios_dungeon_pack.terrasphere.enemy_enchantments.categories.testing'
 
+registry.add(EnemyEnchantmentRegistry, combat.Overflow)
 registry.add(EnemyEnchantmentRegistry, combat.HAX)
 registry.add(EnemyEnchantmentRegistry, combat.Vampirism)
 registry.add(EnemyEnchantmentRegistry, combat.Shortsighted)
@@ -17,6 +18,7 @@ registry.add(EnemyEnchantmentRegistry, combat.OnBeat)
 registry.add(EnemyEnchantmentRegistry, combat.HungerStrike)
 registry.add(EnemyEnchantmentRegistry, survival.WasteAway)
 registry.add(EnemyEnchantmentRegistry, exploration.Obfuscation)
+registry.add(EnemyEnchantmentRegistry, exploration.HalfTime)
 registry.add(EnemyEnchantmentRegistry, combat.InYourWalls)
 registry.add(EnemyEnchantmentRegistry, items.ContractedSatchel)
 registry.add(EnemyEnchantmentRegistry, testing.Test2)

@@ -1,13 +1,14 @@
 require 'trios_dungeon_pack.helpers'
 require 'trios_dungeon_pack.terrasphere.enchantments.enchants'
 
-local Guid = luanet.import_type('System.Guid')
+Guid = luanet.import_type('System.Guid')
 StackType = luanet.import_type('RogueEssence.Dungeon.StackState')
 DamageDealtType = luanet.import_type('PMDC.Dungeon.DamageDealt')
 TotalDamageDealtType = luanet.import_type('PMDC.Dungeon.TotalDamageDealt')
 CountDownStateType = luanet.import_type('RogueEssence.Dungeon.CountDownState')
 
 TaintedDrainType = luanet.import_type('PMDC.Dungeon.TaintedDrain')
+HPLostType = luanet.import_type('PMDC.Dungeon.HPLost')
 beholder = require 'trios_dungeon_pack.beholder'
 
 -- pachirisu, dragonair, quilava, oshawott, zangoose, zigzagoon, ribombee
@@ -1517,4 +1518,24 @@ function BATTLE_SCRIPT.TerrasphereMarksman(owner, ownerChar, context, args)
   if target:GetStatusEffect(status_id) then
     LTBL(target).MarkedBy = user_data.MarksmanID
   end
+end
+
+function BATTLE_SCRIPT.TerraspherePrepareOverflow(owner, ownerChar, context, args)
+  context.Data.OnHits:Add(10,
+    RogueEssence.Dungeon.BattleScriptEvent("TerrasphereOverflow", "{}"))
+end
+
+function BATTLE_SCRIPT.TerrasphereOverflow(owner, ownerChar, context, args)
+  if not context.Target.Dead then return end
+  if context.User == context.Target or context.User.Dead then return end
+
+  local damage = context:GetContextStateInt(luanet.ctype(DamageDealtType), 0)
+  local hp_lost = context:GetContextStateInt(luanet.ctype(HPLostType), 0)
+  local excess = math.max(0, damage - hp_lost)
+  local reflected = math.floor(excess / 2)
+  -- print(string.format("Overflow: damage=%d, HP lost=%d, excess=%d, reflected=%d",
+  --   damage, hp_lost, excess, reflected))
+  if reflected <= 0 then return end
+
+  TASK:WaitTask(context.User:InflictDamage(reflected))
 end

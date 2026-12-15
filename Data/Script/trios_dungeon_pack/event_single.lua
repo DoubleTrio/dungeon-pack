@@ -9,6 +9,7 @@ beholder = require 'trios_dungeon_pack.beholder'
 StackStateType = luanet.import_type('RogueEssence.Dungeon.StackState')
 DamageDealtType = luanet.import_type('PMDC.Dungeon.DamageDealt')
 CountDownStateType = luanet.import_type('RogueEssence.Dungeon.CountDownState')
+local MapCountDownStateType = luanet.import_type('RogueEssence.Dungeon.MapCountDownState')
 ListType = luanet.import_type('System.Collections.Generic.List`1')
 MapItemType = luanet.import_type('RogueEssence.Dungeon.MapItem')
 
@@ -2464,4 +2465,16 @@ function SINGLE_CHAR_SCRIPT.BoostEnemyStats(owner, ownerChar, context, args)
 
     local hard_mode = require 'trios_dungeon_pack.terrasphere.enemy_enchantments.hard_mode'
     hard_mode.boostStats(enemy)
+end
+
+function SINGLE_CHAR_SCRIPT.TerrasphereHalfTime(owner, ownerChar, context, args)
+  if context.User ~= nil then return end
+  if not _ZONE.CurrentMap.Status:ContainsKey("somethings_stirring") then
+    -- print("Half Time: no wind timer on this floor")
+    return
+  end
+
+  local status = _ZONE.CurrentMap.Status["somethings_stirring"]
+  local countdown = status.StatusStates:Get(luanet.ctype(MapCountDownStateType))
+--   print(string.format("Half Time: wind turns remaining = %d", countdown.Counter))
 end

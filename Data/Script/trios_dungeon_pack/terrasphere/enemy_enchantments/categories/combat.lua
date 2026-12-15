@@ -182,4 +182,16 @@ end
 --   })
 -- end
 
+function group.Overflow(add)
+  add({
+    rarity = EnchantmentRarity.Common,
+    id = "OVERFLOW_ENEMY",
+    name = "Overflow",
+    description = "When an enemy is defeated, half the damage beyond its remaining HP is reflected back to the attacker",
+    set_active_effects = function(self, active_effect, zone_context)
+      helpers.AddStatusHooks(active_effect, self.id, "terrasphere_overflow")
+    end,
+  })
+end
+
 return group

@@ -35,4 +35,17 @@ function group.MysteriousWind(add)
   })
 end
 
+function group.HalfTime(add)
+  add({
+    rarity = EnchantmentRarity.Common,
+    id = "HALF_TIME_ENEMY",
+    name = "Half Time",
+    description = "Print the remaining wind turns at the start of each floor",
+    set_active_effects = function(self, active_effect, zone_context)
+      active_effect.OnMapStarts:Add(5,
+        RogueEssence.Dungeon.SingleCharScriptEvent("TerrasphereHalfTime", "{}"))
+    end,
+  })
+end
+
 return group
