@@ -80,4 +80,29 @@ function group.TakeTheWheel(add)
   })
 end
 
+function group.WatchYourStep(add)
+  add({
+    rarity = EnchantmentRarity.Common,
+    id = "WATCH_YOUR_STEP_ENEMY",
+    name = "Watch Your Step",
+    description = "Traps are now hidden (except Wonder Tile)",
+    trap_key = function(self, loc)
+      return loc.X .. "," .. loc.Y
+    end,
+    restore_hidden_trap = function(self, effect)
+      local locations = EnemyEnchantmentRegistry:GetData(self.id).HiddenTraps
+      local key = self:trap_key(effect.TileLoc)
+      local id = locations and locations[key]
+      locations[key] = nil
+      effect.ID = id
+      effect.Revealed = true
+      return true
+    end,
+    set_active_effects = function(self, active_effect, zone_context)
+      active_effect.OnMapStarts:Add(-30, RogueEssence.Dungeon.SingleCharScriptEvent("TerrasphereHideTraps", "{}"))
+      active_effect.OnHitTiles:Add(-5, RogueEssence.Dungeon.BattleScriptEvent("TerrasphereHitHiddenTrap", "{}"))
+    end,
+  })
+end
+
 return group

@@ -33,8 +33,8 @@ A mod that adds more dungeons to base PMDO. Currently, 2 (one of them WIP) addit
 ## Code Resources
 
 
-- **[MistressNebula](github.com/435THz)** - Frostbite status + menu sample code + PMDO hard mode modifiers integrated into this priject.
-
+- **[MistressNebula](github.com/435THz)** - Frostbite status + menu sample code + PMDO hard mode modifiers integrated into this project
+- **[Palika](https://github.com/Palikadude)** - Map status sprites like SE5_Wind
 
 - **[Enrique García Cota](https://github.com/kikito)** - **[Lua Beholder Library](https://github.com/kikito/beholder.lua/tree/master)**
 

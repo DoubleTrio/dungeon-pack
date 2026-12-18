@@ -2611,3 +2611,39 @@ function AI_THINK_SCRIPT.TerrasphereTakeTheWheel(character, preThink, rand, data
   return data.Tactic:GetAction(character, rand, preThink)
 end
 
+
+function SINGLE_CHAR_SCRIPT.TerrasphereHideTraps(owner, ownerChar, context, args)
+  if context.User then return end
+  local map = _ZONE.CurrentMap
+  local enchant = EnemyEnchantmentRegistry:Get("WATCH_YOUR_STEP_ENEMY")
+  local data = EnemyEnchantmentRegistry:GetData(enchant.id)
+  local locations = {}
+  local previous = data.HiddenTraps or {}
+  for x = 0, map.Width - 1 do
+    for y = 0, map.Height - 1 do
+      local effect = map:GetTile(RogueElements.Loc(x, y)).Effect
+      local id = effect.ID
+      if id == "terrasphere_hidden_tile" then
+        local key = enchant:trap_key(effect.TileLoc)
+        locations[key] = previous[key]
+      elseif id ~= "" and id ~= "tile_wonder" and _DATA:GetTile(id).StepType == RogueEssence.Data.TileData.TriggerType.Trap then
+        locations[enchant:trap_key(effect.TileLoc)] = id
+        effect.ID = "terrasphere_hidden_tile"
+        effect.Revealed = true
+      end
+    end
+  end
+  data.HiddenTraps = locations
+end
+
+function SINGLE_CHAR_SCRIPT.TerrasphereStepOnHiddenTrap(owner, ownerChar, context, args)
+  local user = context.User
+  if user ~= _DUNGEON.ActiveTeam.Leader then return end
+  local effect = _ZONE.CurrentMap:GetTile(user.CharLoc).Effect
+  if effect.ID ~= "terrasphere_hidden_tile" then return end
+  local enchant = EnemyEnchantmentRegistry:Get("WATCH_YOUR_STEP_ENEMY")
+  if not enchant:restore_hidden_trap(effect) then return end
+
+  print("[Watch Your Step] Activating " .. effect.ID .. " at " .. enchant:trap_key(user.CharLoc))
+  TASK:WaitTask(effect:InteractWithTile(context))
+end

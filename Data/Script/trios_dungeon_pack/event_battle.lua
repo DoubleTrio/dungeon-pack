@@ -1549,3 +1549,14 @@ function BATTLE_SCRIPT.TerrasphereFearAttack(owner, ownerChar, context, args)
   local fear = PMDC.Dungeon.StatusBattleEvent("terrasphere_fear", true, true, false, false)
   TASK:WaitTask(fear:Apply(owner, ownerChar, context))
 end
+
+function BATTLE_SCRIPT.TerrasphereHitHiddenTrap(owner, ownerChar, context, args)
+  local tile = _ZONE.CurrentMap:GetTile(context.TargetTile)
+  if not tile or tile.Effect.ID ~= "terrasphere_hidden_tile" then return end
+  if context.ActionType == RogueEssence.Dungeon.BattleActionType.Trap then return end
+  if context.Data.Category == RogueEssence.Data.BattleData.SkillCategory.None then return end
+  if _ZONE.CurrentMap:GetTileOwner(context.User) == tile.Effect.Owner then return end
+  
+  local enchant = EnemyEnchantmentRegistry:Get("WATCH_YOUR_STEP_ENEMY")
+  enchant:restore_hidden_trap(tile.Effect)
+end
