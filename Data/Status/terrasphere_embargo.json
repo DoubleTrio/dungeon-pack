@@ -21,9 +21,6 @@
 "Targeted": false,
 "StatusStates": [
 {
-"$type": "PMDC.Dungeon.BadStatusState, PMDC"
-},
-{
 "$type": "PMDC.Dungeon.TransferStatusState, PMDC"
 }
 ],

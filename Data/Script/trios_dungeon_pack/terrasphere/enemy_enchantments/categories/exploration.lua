@@ -1,4 +1,6 @@
+local descriptions = require 'trios_dungeon_pack.terrasphere.descriptions'
 local EnchantmentRarity = require 'trios_dungeon_pack.terrasphere.enchantments.rarities'
+local MapCountDownStateType = luanet.import_type('RogueEssence.Dungeon.MapCountDownState')
 local group = {}
 
 function group.Obfuscation(add)
@@ -22,28 +24,58 @@ end
 function group.MysteriousWind(add)
   add({
     rarity = EnchantmentRarity.Common,
-    id = "MYSTERIOUS_WIND",
-    name = "Mysterious Wind",
-    description = "Your party's vision is limited to {radius} tiles",
+    id = "HALF_TIME_ENEMY",
+    name = "Mysterious Wind...",
+    reduction_by_checkpoint = { 20, 20, 30, 30, 40, 50 },
+    get_reduction_percent = function(self)
+      return self.reduction_by_checkpoint[SV.Terrasphere.CheckpointProgression + 1]
+    end,
+    description = "The mysterious winds will start arriving after {reduction} fewer turns",
     description_vars = {
-      radius = { field = "radius", format = "number", color = PMDColor.Red },
+      reduction = {
+        get = function(self, options)
+          return descriptions.CheckpointProgression(self.reduction_by_checkpoint, PMDColor.Red, options) .. "%"
+        end,
+        format = "text",
+      },
     },
+    get_progress_texts = function(self)
+      local map = _ZONE.CurrentMap
+      local status = map.Status["somethings_stirring"]
+      local remaining = status.StatusStates:Get(luanet.ctype(MapCountDownStateType)).Counter
+      if remaining < 0 then return {} end
+      return { "Turns remaining: " .. descriptions.Number(remaining, PMDColor.Cyan) }
+    end,
     set_active_effects = function(self, active_effect, zone_context)
-      active_effect.OnRefresh:Add(5, RogueEssence.Dungeon.RefreshScriptEvent("TerrasphereAdjustVision",
-        Serpent.line({ Amount = -self.radius })))
+      active_effect.OnMapStarts:Add(5,
+        RogueEssence.Dungeon.SingleCharScriptEvent("TerrasphereMysteriousWind",
+          Serpent.line({ EnchantmentID = self.id })))
     end,
   })
 end
 
-function group.HalfTime(add)
+function group.TakeTheWheel(add)
   add({
     rarity = EnchantmentRarity.Common,
-    id = "HALF_TIME_ENEMY",
-    name = "Half Time",
-    description = "Print the remaining wind turns at the start of each floor",
+    id = "TAKE_THE_WHEEL_ENEMY",
+    name = "Take the Wheel",
+    turns = 20,
+    description = "For the first {turns} turns of each floor, a mysterious force control your party...",
+    description_vars = {
+      turns = { field = "turns", format = "number", color = PMDColor.Red },
+    },
     set_active_effects = function(self, active_effect, zone_context)
       active_effect.OnMapStarts:Add(5,
-        RogueEssence.Dungeon.SingleCharScriptEvent("TerrasphereHalfTime", "{}"))
+        RogueEssence.Dungeon.SingleCharScriptEvent("ApplyPartyStatus",
+          Serpent.line({ StatusID = "terrasphere_take_the_wheel", Turns = self.turns })))
+    end,
+    cleanup = function(self)
+      -- for character in luanet.each(_DATA.Save.ActiveTeam.Players) do
+      --   if character:GetStatusEffect("terrasphere_take_the_wheel") then
+      --     TASK:WaitTask(character:RemoveStatusEffect("terrasphere_take_the_wheel", false))
+      --   end
+      --   RemoveScriptTactic(character, "TerrasphereTakeTheWheel")
+      -- end
     end,
   })
 end

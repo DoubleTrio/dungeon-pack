@@ -198,7 +198,7 @@ local function collection_update_description_summary(enchantment_id, menu, origi
   local description = M_HELPERS.MakeColoredText("???", text_color)
 
   if seen_status ~= EnchantmentStatus.NotSeen then
-    description = keywords.GetDescription(enchantment)
+    description = keywords.GetDescription(enchantment, { collection = true })
   end
 
   local desc = RogueEssence.Menu.DialogueText(

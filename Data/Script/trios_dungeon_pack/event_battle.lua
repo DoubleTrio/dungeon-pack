@@ -1539,3 +1539,13 @@ function BATTLE_SCRIPT.TerrasphereOverflow(owner, ownerChar, context, args)
 
   TASK:WaitTask(context.User:InflictDamage(reflected))
 end
+
+function BATTLE_SCRIPT.TerrasphereFearAttack(owner, ownerChar, context, args)
+  if context.User.MemberTeam.MapFaction ~= RogueEssence.Dungeon.Faction.Foe then return end
+  if context.Target.Dead or context.Target.MemberTeam == context.User.MemberTeam then return end
+  if context:GetContextStateInt(luanet.ctype(DamageDealtType), 0) <= 0 then return end
+  if _DATA.Save.Rand:Next(100) >= args.Chance then return end
+
+  local fear = PMDC.Dungeon.StatusBattleEvent("terrasphere_fear", true, true, false, false)
+  TASK:WaitTask(fear:Apply(owner, ownerChar, context))
+end

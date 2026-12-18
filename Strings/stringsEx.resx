@@ -292,4 +292,10 @@
   <data name="MSG_TERRASPHERE_MARKED_END" xml:space="preserve">
     <value>{0} is no longer marked!</value>
   </data>
+  <data name="MSG_TERRASPHERE_FEAR_START" xml:space="preserve">
+    <value>{0} is overcome with fear!</value>
+  </data>
+  <data name="MSG_TERRASPHERE_FEAR_END" xml:space="preserve">
+    <value>{0} is no longer afraid!</value>
+  </data>
 </root>

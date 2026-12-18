@@ -480,6 +480,33 @@
 "Released": true,
 "Comment": "",
 "SortOrder": 0
+},
+"terrasphere_fear": {
+"Name": {
+"DefaultText": "Fear",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 0
+},
+"terrasphere_fear_immunity": {
+"Name": {
+"DefaultText": "Fear Immunity",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 0
+},
+"terrasphere_take_the_wheel": {
+"Name": {
+"DefaultText": "Take the Wheel",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 0
 }
 }
 }

@@ -478,8 +478,8 @@ PowerupDefaults = {
     print(self.name .. " restore.")
   end,
 
-  get_description = function(self)
-    return descriptions.Format(self)
+  get_description = function(self, options)
+    return descriptions.Format(self, options)
   end,
 
   -- Could maybe use beholder...

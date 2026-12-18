@@ -1,3 +1,4 @@
+local descriptions = require 'trios_dungeon_pack.terrasphere.descriptions'
 local EnchantmentRarity = require 'trios_dungeon_pack.terrasphere.enchantments.rarities'
 local helpers = require 'trios_dungeon_pack.terrasphere.enemy_enchantments.helpers'
 local group = {}
@@ -24,10 +25,18 @@ function group.Vampirism(add)
     get_healing_percent = function(self)
       return self.healing_by_checkpoint[SV.Terrasphere.CheckpointProgression + 1] or 0
     end,
-    description = "Enemies recover {healing} of the damage they deal as HP. This increases as the dungeon progresses.",
+    description = "Enemies recover {healing} of the damage they deal as HP",
     description_vars = {
-      healing = { get = function(self) return self:get_healing_percent() end, format = "percent", color = PMDColor.Red },
+      healing = {
+        get = function(self, options)
+          return descriptions.CheckpointProgression(self.healing_by_checkpoint, PMDColor.Red, options) .. "%"
+        end,
+        format = "text",
+      },
     },
+    get_progress_texts = function(self)
+      return { "HP Recovery: " .. M_HELPERS.MakeColoredText(tostring(self:get_healing_percent()) .. "%", PMDColor.Red) }
+    end,
     set_active_effects = function(self, active_effect, zone_context)
       helpers.AddStatusHooks(active_effect, self.id, "terrasphere_vampirism")
     end,
@@ -190,6 +199,27 @@ function group.Overflow(add)
     description = "When an enemy is defeated, half the damage beyond its remaining HP is reflected back to the attacker",
     set_active_effects = function(self, active_effect, zone_context)
       helpers.AddStatusHooks(active_effect, self.id, "terrasphere_overflow")
+    end,
+  })
+end
+
+function group.Fear(add)
+  add({
+    rarity = EnchantmentRarity.Common,
+    id = "FEAR_ENEMY",
+    name = "Fear",
+    chance = 20,
+    fear_turns = 3,
+    immunity_turns = 3,
+    description = "Enemy attacks have a {chance} chance to make the target flee for {fear_turns} {fear_turns:plural:turn:turns}. When Fear ends, the target is immune to Fear for {immunity_turns} {immunity_turns:plural:turn:turns}.",
+    description_vars = {
+      fear_turns = { field = "fear_turns", format = "number" },
+      immunity_turns = { field = "immunity_turns", format = "number" },
+      chance = { field = "chance", format = "percent", color = PMDColor.Red },
+    },
+    set_active_effects = function(self, active_effect, zone_context)
+      active_effect.OnHits:Add(5,
+        RogueEssence.Dungeon.BattleScriptEvent("TerrasphereFearAttack", Serpent.line({ Chance = self.chance })))
     end,
   })
 end

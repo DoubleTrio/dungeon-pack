@@ -17,8 +17,8 @@ keywords.definitions = {
   },
 }
 
-function keywords.GetDescription(definition)
-  local lines = { definition:get_description() }
+function keywords.GetDescription(definition, options)
+  local lines = { definition:get_description(options) }
   local seen = {}
   for _, id in ipairs(definition.keywords or {}) do
     local keyword = assert(keywords.definitions[id], "Unknown enchantment keyword: " .. tostring(id))

@@ -2467,14 +2467,147 @@ function SINGLE_CHAR_SCRIPT.BoostEnemyStats(owner, ownerChar, context, args)
     hard_mode.boostStats(enemy)
 end
 
-function SINGLE_CHAR_SCRIPT.TerrasphereHalfTime(owner, ownerChar, context, args)
+function SINGLE_CHAR_SCRIPT.TerrasphereMysteriousWind(owner, ownerChar, context, args)
   if context.User ~= nil then return end
-  if not _ZONE.CurrentMap.Status:ContainsKey("somethings_stirring") then
-    -- print("Half Time: no wind timer on this floor")
-    return
-  end
+  if not _ZONE.CurrentMap.Status:ContainsKey("somethings_stirring") then return end
 
   local status = _ZONE.CurrentMap.Status["somethings_stirring"]
   local countdown = status.StatusStates:Get(luanet.ctype(MapCountDownStateType))
---   print(string.format("Half Time: wind turns remaining = %d", countdown.Counter))
+  if countdown.Counter <= 0 then return end
+
+  local reduction = EnemyEnchantmentRegistry:Get(args.EnchantmentID):get_reduction_percent()
+  local previous = countdown.Counter
+  countdown.Counter = math.max(1, math.floor(previous * (100 - reduction) / 100))
+  print(string.format("Mysterious Wind: wind turns %d -> %d (%d%% sooner)",
+    previous, countdown.Counter, reduction))
 end
+
+function SINGLE_CHAR_SCRIPT.TerrasphereFearTactic(owner, ownerChar, context, args)
+  local character = context.User
+  local tactic = RogueEssence.Data.AITactic(character.Tactic)
+  for i = tactic.Plans.Count - 1, 0, -1 do
+    local plan = tactic.Plans[i]
+    if plan:GetType().Name == "ScriptPlan" and plan.ThinkScript == "TerrasphereFear" then
+      tactic.Plans:RemoveAt(i)
+    end
+  end
+  local config = EnemyEnchantmentRegistry:Get("FEAR_ENEMY")
+  if not args.Remove then
+    local fear = character:GetStatusEffect("terrasphere_fear")
+    if fear then
+      fear.StatusStates:Get(luanet.ctype(CountDownStateType)).Counter = config.fear_turns
+    end
+    tactic.Plans:Insert(0, RogueEssence.Dungeon.ScriptPlan("TerrasphereFear"))
+  end
+  character.Tactic = tactic
+  character.Tactic:Initialize(character)
+
+  if args.Remove and not character.Dead and config.immunity_turns > 0 then
+    local immunity = RogueEssence.Dungeon.StatusEffect("terrasphere_fear_immunity")
+    immunity:LoadFromData()
+    immunity.StatusStates:Get(luanet.ctype(CountDownStateType)).Counter = config.immunity_turns
+    TASK:WaitTask(character:AddStatusEffect(nil, immunity, true))
+  end
+end
+
+function AI_THINK_SCRIPT.TerrasphereFear(character, preThink, rand, data, args)
+  local status = character:GetStatusEffect("terrasphere_fear")
+  if not status then return nil end
+  local source = status.TargetChar
+  if not source or source.Dead then return nil end
+
+  local Direction = RogueElements.Dir8
+  local action = RogueEssence.Dungeon.GameAction
+  local action_type = RogueEssence.Dungeon.GameAction.ActionType
+  if character.CantWalk then return action(action_type.Wait, Direction.None) end
+
+  local map = _ZONE.CurrentMap
+  local best_distance = map:GetClosestDist8(character.CharLoc, source.CharLoc)
+  local best_dir = Direction.None
+  local directions = { Direction.Down, Direction.DownLeft, Direction.Left, Direction.UpLeft,
+    Direction.Up, Direction.UpRight, Direction.Right, Direction.DownRight }
+  for _, dir in ipairs(directions) do
+    if not map:DirBlocked(dir, character.CharLoc, character.Mobility) then
+      local loc = character.CharLoc + RogueElements.DirExt.GetLoc(dir)
+      local distance = map:GetClosestDist8(loc, source.CharLoc)
+      if distance > best_distance then
+        best_distance = distance
+        best_dir = dir
+      end
+    end
+  end
+  if best_dir == Direction.None then return action(action_type.Wait, Direction.None) end
+  return action(action_type.Move, best_dir, 0)
+end
+
+function RemoveScriptTactic(character, script)
+  local plans = character.Tactic.Plans
+  local removed = false
+  for i = plans.Count - 1, 0, -1 do
+    local plan = plans[i]
+    if plan:GetType().Name == "ScriptPlan" and plan.ThinkScript == script then
+      plans:RemoveAt(i)
+      removed = true
+    end
+  end
+  if not removed then return end
+  character.Tactic = RogueEssence.Data.AITactic(character.Tactic)
+  character.Tactic:Initialize(character)
+  character:RefreshTraits()
+end
+
+function SINGLE_CHAR_SCRIPT.RemoveScriptTactic(owner, ownerChar, context, args)
+  if context.User then
+    RemoveScriptTactic(context.User, args.Script)
+    return
+  end
+  -- MapTurns increments after OnMapTurnEnds.
+  if args.Turns and _ZONE.CurrentMap.MapTurns + 1 < args.Turns then return end
+
+  for character in luanet.each(_DATA.Save.ActiveTeam.Players) do
+    RemoveScriptTactic(character, args.Script)
+  end
+end
+
+function SINGLE_CHAR_SCRIPT.InitializeAI(owner, ownerChar, context, args)
+  local function initialize(character)
+    RemoveScriptTactic(character, args.Script)
+    character.Tactic = RogueEssence.Data.AITactic(character.Tactic)
+    character.Tactic.Plans:Insert(0,
+      RogueEssence.Dungeon.ScriptPlan(args.Script, Serpent.line({ Tactic = args.Tactic })))
+    character.Tactic:Initialize(character)
+    character:RefreshTraits()
+  end
+  if context.User then
+    initialize(context.User)
+    return
+  end
+  for character in luanet.each(_DATA.Save.ActiveTeam.Players) do
+    initialize(character)
+  end
+end
+
+function SINGLE_CHAR_SCRIPT.ApplyPartyStatus(owner, ownerChar, context, args)
+  if context.User ~= nil then return end
+  for character in luanet.each(_DATA.Save.ActiveTeam.Players) do
+    if not character.Dead then
+      if character:GetStatusEffect(args.StatusID) then
+        TASK:WaitTask(character:RemoveStatusEffect(args.StatusID, false))
+      end
+      local status = RogueEssence.Dungeon.StatusEffect(args.StatusID)
+      status:LoadFromData()
+      status.StatusStates:Get(luanet.ctype(CountDownStateType)).Counter = args.Turns
+      TASK:WaitTask(character:AddStatusEffect(nil, status, false))
+    end
+  end
+end
+
+function AI_THINK_SCRIPT.TerrasphereTakeTheWheel(character, preThink, rand, data, args)
+  if not character:GetStatusEffect("terrasphere_take_the_wheel") then return nil end
+  if not data.Tactic then
+    data.Tactic = RogueEssence.Data.AITactic(_DATA:GetAITactic(args.Tactic))
+    data.Tactic:Initialize(character)
+  end
+  return data.Tactic:GetAction(character, rand, preThink)
+end
+

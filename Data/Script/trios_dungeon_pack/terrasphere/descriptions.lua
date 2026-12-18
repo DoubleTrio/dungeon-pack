@@ -6,7 +6,25 @@ function descriptions.Number(value, color)
   return M_HELPERS.MakeColoredText(tostring(value), color or PMDColor.Cyan)
 end
 
-function descriptions.Format(definition)
+function descriptions.CheckpointProgression(values, color, options)
+  local current
+  if not (options and options.collection) then
+    current = SV.Terrasphere.CheckpointProgression + 1
+  end
+  local parts = {}
+  for index, value in ipairs(values) do
+    parts[index] = index == current
+      and descriptions.Number(value, color)
+      or tostring(value)
+  end
+  local lines = {}
+  for first = 1, #parts, 3 do
+    lines[#lines + 1] = table.concat(parts, "/", first, math.min(first + 2, #parts))
+  end
+  return table.concat(lines, "/\n")
+end
+
+function descriptions.Format(definition, options)
   local values = {}
   return (definition.description:gsub("{([^{}]+)}", function(token)
     local name, singular, plural = token:match("^([%w_]+):plural:([^:]+):([^:]+)$")
@@ -23,7 +41,7 @@ function descriptions.Format(definition)
       if variable.field then
         value = definition[variable.field]
       elseif variable.get then
-        value = variable.get(definition)
+        value = variable.get(definition, options)
       else
         value = variable.value
       end

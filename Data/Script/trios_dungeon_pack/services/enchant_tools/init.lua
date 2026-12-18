@@ -17,7 +17,8 @@ end
       When the Continue button is pressed this is called!
 ---------------------------------------------------------------]]
 function EnchantTools:OnSaveLoad()
-
+    print(string.format("Player Enchants: player=%d", EnchantmentRegistry._count))
+    print(string.format("Enemy Enchants: player=%d", EnemyEnchantmentRegistry._count))
     
     local has_won = false;
     for member in luanet.each(_DATA.Save.ActiveTeam.Assembly) do
