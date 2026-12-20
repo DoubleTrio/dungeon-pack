@@ -12,7 +12,7 @@ CountDownStateType = luanet.import_type('RogueEssence.Dungeon.CountDownState')
 local MapCountDownStateType = luanet.import_type('RogueEssence.Dungeon.MapCountDownState')
 ListType = luanet.import_type('System.Collections.Generic.List`1')
 MapItemType = luanet.import_type('RogueEssence.Dungeon.MapItem')
-
+AnchorStateType = luanet.import_type("PMDC.Dungeon.AnchorState")
 
 
 SpawnListType = luanet.import_type('RogueElements.SpawnList`1')
@@ -2382,6 +2382,22 @@ function SINGLE_CHAR_SCRIPT.TerrasphereWasteAway(owner, ownerChar, context, args
     end
 end
 
+function SINGLE_CHAR_SCRIPT.TerrasphereLeftovers(owner, ownerChar, context, args)
+  if context.User then return end
+  local map = _ZONE.CurrentMap
+  if (map.MapTurns + 1) % args.Turns ~= 0 then return end
+
+  local characters = LUA_ENGINE:MakeList(map:IterateCharacters())
+  for enemy in luanet.each(characters) do
+    if not enemy.Dead and enemy.HP < enemy.MaxHP
+        and enemy.MemberTeam.MapFaction == RogueEssence.Dungeon.Faction.Foe
+        and enemy:GetStatusEffect(args.StatusID) then
+      local amount = math.max(1, math.floor(enemy.MaxHP * args.Recovery / 100))
+      TASK:WaitTask(enemy:RestoreHP(amount, false))
+    end
+  end
+end
+
 function SINGLE_CHAR_SCRIPT.TerrasphereHazer(owner, ownerChar, context, args)
     if context.User ~= nil then return end
 
@@ -2475,7 +2491,7 @@ function SINGLE_CHAR_SCRIPT.TerrasphereMysteriousWind(owner, ownerChar, context,
   local countdown = status.StatusStates:Get(luanet.ctype(MapCountDownStateType))
   if countdown.Counter <= 0 then return end
 
-  local reduction = EnemyEnchantmentRegistry:Get(args.EnchantmentID):get_reduction_percent()
+  local reduction = args.Reduction
   local previous = countdown.Counter
   countdown.Counter = math.max(1, math.floor(previous * (100 - reduction) / 100))
   print(string.format("Mysterious Wind: wind turns %d -> %d (%d%% sooner)",
@@ -2643,7 +2659,81 @@ function SINGLE_CHAR_SCRIPT.TerrasphereStepOnHiddenTrap(owner, ownerChar, contex
   if effect.ID ~= "terrasphere_hidden_tile" then return end
   local enchant = EnemyEnchantmentRegistry:Get("WATCH_YOUR_STEP_ENEMY")
   if not enchant:restore_hidden_trap(effect) then return end
-
-  print("[Watch Your Step] Activating " .. effect.ID .. " at " .. enchant:trap_key(user.CharLoc))
   TASK:WaitTask(effect:InteractWithTile(context))
+end
+
+
+function SINGLE_CHAR_SCRIPT.TerrasphereTempest(owner, ownerChar, context, args)
+  if context.User then return end
+
+
+
+	local tempest_winds = {
+		{ status = "blowing_wind", direction = RogueElements.Dir8.Right, name = "east" },
+		{ status = "blowing_wind_left", direction = RogueElements.Dir8.Left, name = "west" },
+		{ status = "blowing_wind_up", direction = RogueElements.Dir8.Up, name = "north" },
+		{ status = "blowing_wind_down", direction = RogueElements.Dir8.Down, name = "south" },
+	}
+
+	local function sort_target_wind(targets, direction)
+		local dirs = RogueElements.Dir8
+		table.sort(targets, function(a, b)
+			local first, second = a.CharLoc, b.CharLoc
+			if direction == dirs.Left or direction == dirs.Right then
+				if first.X == second.X then return first.Y < second.Y end
+				if direction == dirs.Left then return first.X < second.X end
+				return first.X > second.X
+			end
+
+			if first.Y == second.Y then return first.X < second.X end
+			if direction == dirs.Up then return first.Y < second.Y end
+			return first.Y > second.Y
+		end)
+	end
+  local data = EnemyEnchantmentRegistry:GetData(args.EnchantmentID)
+
+  local function get_next_wind()
+    data.Remaining = _DATA.Save.Rand:Next(args.MinTurns, args.MaxTurns + 1)
+    data.Wind = _DATA.Save.Rand:Next(#tempest_winds) + 1
+  end
+
+  if args.Reset then
+    get_next_wind()
+    return
+  end
+
+
+
+  local map = _ZONE.CurrentMap
+  data.Remaining = data.Remaining - 1
+  local wind = tempest_winds[data.Wind]
+  if data.Remaining == args.Warning then
+    local status = RogueEssence.Dungeon.MapStatus(wind.status)
+    status:LoadFromData()
+    TASK:WaitTask(_DUNGEON:AddMapStatus(status, false))
+    _DUNGEON:LogMsg(string.format("The %s wind is blowing!", wind.name))
+    GAME:WaitFrames(RogueEssence.GameManager.Instance:ModifyBattleSpeed(10))
+  end
+  if data.Remaining > 0 then return end
+
+  local targets = {}
+  local characters = LUA_ENGINE:MakeList(map:IterateCharacters())
+  for character in luanet.each(characters) do
+    if not character.Dead and not character.CharStates:Contains(luanet.ctype(AnchorStateType)) then
+      table.insert(targets, character)
+    end
+  end
+
+  sort_target_wind(targets, wind.direction)
+
+  local knockbacks = {}
+  for _, target in ipairs(targets) do
+    local knockback = TASK:BranchCoroutine(function()
+      TASK:WaitTask(_DUNGEON:KnockBack(target, wind.direction, args.Distance))
+    end)
+    table.insert(knockbacks, knockback)
+  end
+  TASK:JoinCoroutines(knockbacks)
+  TASK:WaitTask(_DUNGEON:RemoveMapStatus(wind.status, false))
+  get_next_wind()
 end

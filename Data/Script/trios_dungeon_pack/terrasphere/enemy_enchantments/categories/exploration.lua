@@ -49,7 +49,7 @@ function group.MysteriousWind(add)
     set_active_effects = function(self, active_effect, zone_context)
       active_effect.OnMapStarts:Add(5,
         RogueEssence.Dungeon.SingleCharScriptEvent("TerrasphereMysteriousWind",
-          Serpent.line({ EnchantmentID = self.id })))
+          Serpent.line({ Reduction = self:get_reduction_percent() })))
     end,
   })
 end
@@ -101,6 +101,39 @@ function group.WatchYourStep(add)
     set_active_effects = function(self, active_effect, zone_context)
       active_effect.OnMapStarts:Add(-30, RogueEssence.Dungeon.SingleCharScriptEvent("TerrasphereHideTraps", "{}"))
       active_effect.OnHitTiles:Add(-5, RogueEssence.Dungeon.BattleScriptEvent("TerrasphereHitHiddenTrap", "{}"))
+    end,
+  })
+end
+
+function group.Tempest(add)
+  add({
+    rarity = EnchantmentRarity.Common,
+    id = "TEMPEST_ENEMY",
+    name = "Tempest",
+    min_turns = 30,
+    max_turns = 50,
+    warning = 5,
+    distance = 8,
+    description = "Every {min}-{max} turns, a gust blows all Pokémon in a random direction",
+    description_vars = {
+      min = { field = "min_turns", format = "number", color = PMDColor.Cyan },
+      max = { field = "max_turns", format = "number", color = PMDColor.Cyan },
+      -- distance = { field = "distance", format = "number", color = PMDColor.Red },
+      -- warning = { field = "warning", format = "number", color = PMDColor.Cyan },
+    },
+    set_active_effects = function(self, active_effect, zone_context)
+      local args = {
+        EnchantmentID = self.id,
+        MinTurns = self.min_turns,
+        MaxTurns = self.max_turns,
+        Warning = self.warning,
+        Distance = self.distance,
+      }
+      active_effect.OnMapTurnEnds:Add(2,
+        RogueEssence.Dungeon.SingleCharScriptEvent("TerrasphereTempest", Serpent.line(args)))
+      args.Reset = true
+      active_effect.OnMapStarts:Add(2,
+        RogueEssence.Dungeon.SingleCharScriptEvent("TerrasphereTempest", Serpent.line(args)))
     end,
   })
 end

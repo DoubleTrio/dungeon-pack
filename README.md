@@ -38,6 +38,9 @@ A mod that adds more dungeons to base PMDO. Currently, 2 (one of them WIP) addit
 
 - **[Enrique García Cota](https://github.com/kikito)** - **[Lua Beholder Library](https://github.com/kikito/beholder.lua/tree/master)**
 
+## Inspiration
+
+- Some components of the **The Terrasphere** was heavily influenced by [Slay the Spire 2](https://store.steampowered.com/app/2868840/Slay_the_Spire_2/) and the mod [Aram Mayhem](https://steamcommunity.com/workshop/filedetails/?id=3747501308) 
 
 ## Graphic Resources
 - **[Crystal Graphics / Base](https://craftpix.net/freebies/top-down-crystals-pixel-art/)**

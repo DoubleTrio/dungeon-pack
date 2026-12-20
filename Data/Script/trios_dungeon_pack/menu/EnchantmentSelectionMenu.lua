@@ -44,7 +44,7 @@ function EnchantmentSelectionMenu:initializeState(title, enchantment_list, on_en
   self.enchantments = {}
   
   self.currentEnchantments = {}
-  for i = 1, 3 do
+  for i = 1, self.count do
     self.currentEnchantments[i] = self.enchantmentList[self.rerollCountTotals[i]][i]
     self.onEnchantmentSeen(self.currentEnchantments[i].id)
   end
@@ -95,10 +95,15 @@ function EnchantmentSelectionMenu:createEnchantmentMenus(GraphicsManager, titleR
   local start_x = self.EDGE_PADDING
   local end_x = GraphicsManager.ScreenWidth - self.EDGE_PADDING
   local total_width = end_x - start_x
-  local spacing = (total_width - self.ENCHANTMENT_WIDTH * 3) / 2
+  local spacing = 0
+  if self.count == 1 then
+    start_x = math.floor((GraphicsManager.ScreenWidth - self.ENCHANTMENT_WIDTH) / 2)
+  else
+    spacing = (total_width - self.ENCHANTMENT_WIDTH * self.count) / (self.count - 1)
+  end
   local row_y = titleRect.Y + titleRect.Height + 2
   
-  for i = 1, 3 do
+  for i = 1, self.count do
     local x = start_x + (i - 1) * (self.ENCHANTMENT_WIDTH + spacing)
     self.enchantments[i] = self:createEnchantmentMenu(i, x, row_y)
   end
@@ -206,24 +211,38 @@ function EnchantmentSelectionMenu:createGroundToggle(GraphicsManager, titleRect)
   self.menu.SummaryMenus:Add(groundToggle)
 end
 
+function EnchantmentSelectionMenu:rerollLabel()
+  local remaining = 0
+  for row = self.rerollCountTotals[self.selectionIndex] + 1, self.maxRerollCount do
+    if not self.enchantmentList[row][self.selectionIndex] then break end
+    remaining = remaining + 1
+  end
+  return STRINGS:LocalKeyString(7) .. " Reroll (" .. remaining .. ")"
+end
+
 function EnchantmentSelectionMenu:createRerollText(GraphicsManager, titleRect)
   local row_y = titleRect.Y + titleRect.Height + self.ENCHANTMENT_HEIGHT + 10
   
+  local width = 100
+  local padding = 14
+  local right = GraphicsManager.ScreenWidth + 16
   local rerollTextMenu = RogueEssence.Menu.SummaryMenu(
     RogueElements.Rect.FromPoints(
-      RogueElements.Loc(248, row_y),
-      RogueElements.Loc(348, row_y + GraphicsManager.MenuBG.TileHeight * 2 + 14)
+      RogueElements.Loc(right - width, row_y),
+      RogueElements.Loc(right, row_y + GraphicsManager.MenuBG.TileHeight * 2 + 14)
     )
   )
   
   local rerollText = RogueEssence.Menu.DialogueText(
-    STRINGS:LocalKeyString(7) .. " to reroll",
+    self:rerollLabel(),
     RogueElements.Rect(
-      RogueElements.Loc(12, 0),
-      RogueElements.Loc(rerollTextMenu.Bounds.Width, rerollTextMenu.Bounds.Height)
+      RogueElements.Loc(padding, 0),
+      RogueElements.Loc(width - 2 * padding, rerollTextMenu.Bounds.Height)
     ),
     12
   )
+  self.rerollText = rerollText
+  rerollText.CenterH = false
   rerollText.CenterV = true
   rerollTextMenu.Elements:Add(rerollText)
   
@@ -267,12 +286,12 @@ end
 function EnchantmentSelectionMenu:handleEnchantmentNavigation(input)
   local oldIndex = self.selectionIndex
   
-  if RogueEssence.Menu.InteractableMenu.IsInputting(
+  if self.count > 1 and RogueEssence.Menu.InteractableMenu.IsInputting(
       input, LUA_ENGINE:MakeLuaArray(Dir8, { Dir8.Right, Dir8.UpRight, Dir8.DownRight })) then
     self:moveSelection(oldIndex, (self.selectionIndex % self.count) + 1)
     return true
     
-  elseif RogueEssence.Menu.InteractableMenu.IsInputting(
+  elseif self.count > 1 and RogueEssence.Menu.InteractableMenu.IsInputting(
       input, LUA_ENGINE:MakeLuaArray(Dir8, { Dir8.Left, Dir8.UpLeft, Dir8.DownLeft })) then
     self:moveSelection(oldIndex, ((self.selectionIndex - 2 + self.count) % self.count) + 1)
     return true
@@ -299,7 +318,7 @@ function EnchantmentSelectionMenu:handleGroundToggleNavigation(input)
   for direction, targetIndex in pairs(directionMap) do
     if RogueEssence.Menu.InteractableMenu.IsInputting(
         input, LUA_ENGINE:MakeLuaArray(Dir8, { direction })) then
-      self:moveFromGroundToggle(targetIndex)
+      self:moveFromGroundToggle(self.count == 1 and 1 or targetIndex)
       return true
     end
   end
@@ -311,6 +330,7 @@ function EnchantmentSelectionMenu:moveSelection(oldIndex, newIndex)
   self.enchantments[oldIndex].hideCursor()
   self.selectionIndex = newIndex
   self.enchantments[newIndex].showCursor()
+  self.rerollText:SetAndFormatText(self:rerollLabel())
 end
 
 function EnchantmentSelectionMenu:moveToGroundToggle(oldIndex)
@@ -323,6 +343,7 @@ function EnchantmentSelectionMenu:moveFromGroundToggle(targetIndex)
   self.groundToggle.hideCursor()
   self.selectionIndex = targetIndex
   self.enchantments[targetIndex].showCursor()
+  self.rerollText:SetAndFormatText(self:rerollLabel())
 end
 
 function EnchantmentSelectionMenu:handleReroll(oldIndex)
@@ -334,6 +355,7 @@ function EnchantmentSelectionMenu:handleReroll(oldIndex)
     self.onEnchantmentSeen(newEnchantment.id)
     self.enchantments[oldIndex].updateNewEnchantment(newEnchantment)
     self.currentEnchantments[self.selectionIndex] = newEnchantment
+    self.rerollText:SetAndFormatText(self:rerollLabel())
     return false
   else
     _GAME:SE("Menu/Cancel")

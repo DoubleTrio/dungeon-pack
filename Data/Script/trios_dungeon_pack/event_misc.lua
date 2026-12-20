@@ -33,6 +33,65 @@ end
 
 
 
+function ITEM_SCRIPT.TerrasphereStickySituation(owner, ownerChar, context, args)
+  local team = context.User.MemberTeam
+  local item = context.Item
+  if team ~= _DUNGEON.ActiveTeam or item.IsMoney or item.Cursed then return end
+  if _DATA.Save.Rand:Next(100) >= args.Chance then return end
+
+  -- OnPickups runs after the bag has received the item. Swaps append it directly.
+  local last = team:GetInvCount() - 1
+  local stack_limit = _DATA:GetItem(item.Value).MaxStack
+  if stack_limit <= 1 or context.PrevItem.Value ~= "" then
+    local picked = team:GetInv(last)
+    picked.Cursed = true
+    team:UpdateInv(picked, picked)
+  else
+    local amount = item.Amount
+    local map = _ZONE.CurrentMap
+    local slot = map:GetItem(item.TileLoc)
+    if slot >= 0 then amount = amount - map.Items[slot].Amount end
+    if amount <= 0 then return end
+
+    -- Separate only the quantity just picked up, even if it merged into clean stacks.
+    local sticky, clean = nil, {}
+    local remaining = amount
+    for i = last, 0, -1 do
+      local stack = team:GetInv(i)
+      if stack.ID == item.Value then
+        if stack.Cursed then
+          if stack.Amount + amount <= stack_limit then sticky = stack end
+        elseif remaining > 0 then
+          local take = math.min(stack.Amount, remaining)
+          table.insert(clean, { slot = i, stack = stack, take = take })
+          remaining = remaining - take
+        end
+      end
+    end
+    if remaining > 0 then return end
+    if not sticky and team:GetInvCount() >= team:GetMaxInvSlots(_ZONE.CurrentZone)
+        and clean[1].take < clean[1].stack.Amount then return end
+
+    for _, part in ipairs(clean) do
+      if part.take == part.stack.Amount then
+        team:RemoveFromInv(part.slot)
+      else
+        part.stack.Amount = part.stack.Amount - part.take
+      end
+    end
+    if sticky then
+      sticky.Amount = sticky.Amount + amount
+    else
+      local picked = item:MakeInvItem()
+      picked.Amount = amount
+      picked.Cursed = true
+      team:AddToInv(picked)
+    end
+  end
+  item.Cursed = true
+  _DUNGEON:LogMsg(item:GetDungeonName() .. " became sticky!")
+end
+
 function ITEM_SCRIPT.TerrasphereOnPickups(owner, ownerChar, context, args)
   print("TerrasphereOnPickups triggered")
   beholder.trigger("OnPickups", owner, ownerChar, context, args)

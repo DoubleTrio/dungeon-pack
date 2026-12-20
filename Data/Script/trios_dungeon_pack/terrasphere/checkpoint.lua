@@ -100,12 +100,6 @@ function checkpoint.SpawnCheckpointWalls()
     local blocker = map:GetObj("EnemyInvisWall")
     blocker.Passable = false
     blocker:SetTriggerType(RogueEssence.Ground.GroundEntity.EEntityTriggerTypes.Action)
-    local state = SV.Terrasphere.EnemyEnchantments
-    state.Seen = {}
-    state.RerollCounts = {1, 1, 1}
-    state.Offers = {}
-    state.OfferCheckpoint = -1
-    state.SelectedCheckpoints[tostring(SV.Terrasphere.CheckpointProgression)] = nil
   end
 end
 
@@ -113,16 +107,13 @@ function checkpoint.SelectEnemyEnchantment()
   M_HELPERS.UpgradeVariables()
   local state = SV.Terrasphere.EnemyEnchantments
   local key = tostring(SV.Terrasphere.CheckpointProgression)
-  if state.SelectedCheckpoints[key] then return true end
-  local rows
+  local previous = state.SelectedCheckpoints[key]
+  if previous and not ENEMY_ENCHANTMENT_TESTING then return true end
+  local test_ids
   if ENEMY_ENCHANTMENT_TESTING then
-    rows = {
-      {EnemyEnchantmentRegistry:Get("WATCH_YOUR_STEP_ENEMY"), EnemyEnchantmentRegistry:Get("HAX_ENEMY"), EnemyEnchantmentRegistry:Get("TACTICAL_ENEMY")},
-      { EnemyEnchantmentRegistry:Get("STATS_PADDING_ENEMY"), EnemyEnchantmentRegistry:Get("SHORTSIGHTED_ENEMY"), EnemyEnchantmentRegistry:Get("LONGSIGHTED_ENEMY") },
-    }
-  else
-    rows = enemy_enchantment_offers.GetForCheckpoint()
+    test_ids = { "LEFTOVERS_ENEMY", "HAX_ENEMY", "TACTICAL_ENEMY" }
   end
+  local rows = enemy_enchantment_offers.GetForCheckpoint(test_ids)
   if not rows then
     UI:WaitShowDialogue("There are not enough eligible enemy enchantments available right now.")
     return false
@@ -145,6 +136,7 @@ function checkpoint.SelectEnemyEnchantment()
   UI:WaitForChoice()
   RogueEssence.Menu.MenuBase.BorderStyle = old
   if not selected then return false end
+  if selected.id == previous then return true end
   selected:apply()
   table.insert(state.Selected, selected.id)
   state.Collection[selected.id] = math.max(state.Collection[selected.id] or EnchantmentStatus.NotSeen, EnchantmentStatus.Selected)

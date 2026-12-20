@@ -20,4 +20,25 @@ function group.WasteAway(add)
   })
 end
 
+function group.Leftovers(add)
+  add({
+    rarity = EnchantmentRarity.Common,
+    id = "LEFTOVERS_ENEMY",
+    name = "Leftovers",
+    recovery = 10,
+    turns = 3,
+    description = "Enemies recover {recovery} of their max HP every {turns} {turns:plural:turn:turns}.",
+    description_vars = {
+      recovery = { field = "recovery", format = "percent", color = PMDColor.Red },
+      turns = { field = "turns", format = "number", color = PMDColor.Cyan },
+    },
+    set_active_effects = function(self, active_effect, zone_context)
+      local status_id = "terrasphere_leftovers"
+      helpers.AddStatusHooks(active_effect, self.id, status_id)
+      active_effect.OnMapTurnEnds:Add(0, RogueEssence.Dungeon.SingleCharScriptEvent("TerrasphereLeftovers",
+        Serpent.line({ StatusID = status_id, Recovery = self.recovery, Turns = self.turns })))
+    end,
+  })
+end
+
 return group

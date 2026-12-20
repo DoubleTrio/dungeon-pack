@@ -34,4 +34,22 @@ function group.ContractedSatchel(add)
 end
 
 
+function group.StickySituation(add)
+  add({
+    rarity = EnchantmentRarity.Common,
+    tags = { "items" },
+    id = "STICKY_SITUATION_ENEMY",
+    name = "Sticky Situation",
+    chance = 30,
+    description = "Non-sticky items picked have a {chance} chance to become sticky.",
+    description_vars = {
+      chance = { field = "chance", format = "percent", color = PMDColor.Red },
+    },
+    set_active_effects = function(self, active_effect, zone_context)
+      active_effect.OnPickups:Add(-10, RogueEssence.Dungeon.ItemScriptEvent("TerrasphereStickySituation",
+        Serpent.line({ Chance = self.chance })))
+    end,
+  })
+end
+
 return group

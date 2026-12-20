@@ -90,6 +90,33 @@
 "Released": true,
 "Comment": "",
 "SortOrder": 0
+},
+"blowing_wind_left": {
+"Name": {
+"DefaultText": "Blowing Wind",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 0
+},
+"blowing_wind_down": {
+"Name": {
+"DefaultText": "Blowing Wind",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 0
+},
+"blowing_wind_up": {
+"Name": {
+"DefaultText": "Blowing Wind",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 0
 }
 }
 }

@@ -770,7 +770,7 @@ M_HELPERS = {
       enemy.Collection[id] = math.max(enemy.Collection[id] or EnchantmentStatus.NotSeen, EnchantmentStatus.Selected)
     end
     enemy.Data = enemy.Data or {}
-    enemy.RerollCounts = enemy.RerollCounts or {1, 1, 1}
+    enemy.RerollCounts = enemy.RerollCounts or {1}
     enemy.Offers = enemy.Offers or {}
     if enemy.OfferCheckpoint == nil then enemy.OfferCheckpoint = -1 end
     enemy.SelectedCheckpoints = enemy.SelectedCheckpoints or {}
