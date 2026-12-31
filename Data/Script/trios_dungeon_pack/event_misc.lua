@@ -945,3 +945,16 @@ function GROUND_ITEM_EVENT_SCRIPT.AssemblyBoxEvent(context, args)
   GAME:FadeIn(60)
   UI:WaitShowDialogue(char_to_add:GetDisplayName(true) .. " swapped in for " .. char:GetDisplayName(true) .. "!")
 end
+
+-- A bag passive, independent of the curable Disable status.
+function REFRESH_SCRIPT.CursedFish(owner, ownerChar, character, args)
+  local id = LTBL(character).CursedFishMove
+  if not id then return end
+  for i = 0, RogueEssence.Dungeon.CharData.MAX_SKILL_SLOTS - 1 do
+    local move = character.Skills[i].Element
+    if move.SkillNum == id then
+      move.Sealed = true
+      return
+    end
+  end
+end

@@ -52,4 +52,61 @@ function group.StickySituation(add)
   })
 end
 
+function group.CursedItems(add)
+  local curses = {
+    "terrasphere_cursed_eye",
+    "terrasphere_cursed_tooth",
+    "terrasphere_cursed_feather",
+    "terrasphere_cursed_skull",
+    "terrasphere_cursed_fish",
+    "terrasphere_cursed_ring",
+    "terrasphere_cursed_concoction",
+    "terrasphere_cursed_ball",
+  }
+
+  add({
+    rarity = EnchantmentRarity.Common,
+    tags = { "items" },
+    name = "Cursed Items",
+    id = "CURSED_ITEMS_ENEMY",
+    amount = 3,
+    description = "Add {amount} cursed items to your inventory",
+    description_vars = {
+      amount = { field = "amount", format = "number", color = PMDColor.Red },
+    },
+    can_apply = function(self)
+      return M_HELPERS.CanMakeBagRoom(self.amount)
+    end,
+    apply = function(self)
+      if not M_HELPERS.MakeBagRoom(self.amount) then
+        UI:WaitShowDialogue("There is no room for three new curses!")
+        return
+      end
+      local selected = GetRandomUnique(curses, self.amount)
+      for _, id in ipairs(selected) do
+        M_HELPERS.GiftItemToInventory(id, 1, "Fanfare/Note")
+      end
+    end,
+    cleanup = function(self)
+      local cursed = {}
+      for _, id in ipairs(curses) do
+        cursed[id] = true
+        M_HELPERS.RemoveItemIDFromInventory(id)
+      end
+
+      local team = _DATA.Save.ActiveTeam
+      for _, members in ipairs({ team.Players, team.Assembly }) do
+        for member in luanet.each(members) do
+          if cursed[member.EquippedItem.ID] then member:SilentDequipItem() end
+          local data = LTBL(member)
+          if data.CursedFishMove then
+            data.CursedFishMove = nil
+            member:RefreshTraits()
+          end
+        end
+      end
+    end,
+  })
+end
+
 return group

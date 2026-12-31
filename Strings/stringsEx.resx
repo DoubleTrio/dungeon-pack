@@ -298,4 +298,7 @@
   <data name="MSG_TERRASPHERE_FEAR_END" xml:space="preserve">
     <value>{0} is no longer afraid!</value>
   </data>
+  <data name="MSG_TERRASPHERE_CURSED_EXPLODE" xml:space="preserve">
+    <value>The {0} exploded!</value>
+  </data>
 </root>

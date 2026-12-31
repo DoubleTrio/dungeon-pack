@@ -2382,6 +2382,19 @@ function SINGLE_CHAR_SCRIPT.TerrasphereWasteAway(owner, ownerChar, context, args
     end
 end
 
+function SINGLE_CHAR_SCRIPT.TerrasphereAftermath(owner, ownerChar, context, args)
+  local enemy = context.User
+  if enemy.MemberTeam.MapFaction ~= RogueEssence.Dungeon.Faction.Foe then return end
+  if not enemy.IntrinsicDisabled and enemy:HasIntrinsic("aftermath") then return end
+
+  -- InvokeAttackEvent uses its owner's ID as the source ability.
+  local aftermath = RogueEssence.Dungeon.Intrinsic("aftermath")
+  local events = LUA_ENGINE:MakeList(aftermath:GetData().OnDeaths:EnumerateInOrder())
+  for effect in luanet.each(events) do
+    TASK:WaitTask(effect:Apply(aftermath, enemy, context))
+  end
+end
+
 function SINGLE_CHAR_SCRIPT.TerrasphereLeftovers(owner, ownerChar, context, args)
   if context.User then return end
   local map = _ZONE.CurrentMap
@@ -2461,6 +2474,31 @@ function SINGLE_CHAR_SCRIPT.UpgradeTactics(owner, ownerChar, context, args)
 
     local hard_mode = require 'trios_dungeon_pack.terrasphere.enemy_enchantments.hard_mode'
     hard_mode.upgradeAI(enemy)
+end
+
+local moody_stats = {
+  "mod_attack", "mod_defense", "mod_special_attack", "mod_special_defense",
+  "mod_speed", "mod_accuracy", "mod_evasion",
+}
+
+function SINGLE_CHAR_SCRIPT.TerrasphereExtremelyMoody(owner, ownerChar, context, args)
+  local enemy = context.User
+  if not enemy or enemy.Dead or not enemy.MemberTeam
+      or enemy.MemberTeam.MapFaction ~= RogueEssence.Dungeon.Faction.Foe then return end
+
+  local data = LTBL(enemy)
+  data.TerrasphereEnemyEnchantments = data.TerrasphereEnemyEnchantments or {}
+  if data.TerrasphereEnemyEnchantments[args.EnchantmentID] then return end
+  data.TerrasphereEnemyEnchantments[args.EnchantmentID] = true
+
+  local stats = GetRandomUnique(moody_stats, 2)
+  for i, id in ipairs(stats) do
+    local status = RogueEssence.Dungeon.StatusEffect(id)
+    status:LoadFromData()
+    local stack = status.StatusStates:Get(luanet.ctype(StackStateType))
+    stack.Stack = i == 1 and args.Stages or -args.Stages
+    TASK:WaitTask(enemy:AddStatusEffect(nil, status, false))
+  end
 end
 
 function SINGLE_CHAR_SCRIPT.BoostEnemyStats(owner, ownerChar, context, args)
@@ -2736,4 +2774,66 @@ function SINGLE_CHAR_SCRIPT.TerrasphereTempest(owner, ownerChar, context, args)
   TASK:JoinCoroutines(knockbacks)
   TASK:WaitTask(_DUNGEON:RemoveMapStatus(wind.status, false))
   get_next_wind()
+end
+
+function SINGLE_CHAR_SCRIPT.CursedRing(owner, ownerChar, context, args)
+  local team = _DUNGEON.ActiveTeam
+  if context.User ~= team.Leader then return end
+
+  local eligible = {}
+  for i = 0, team:GetInvCount() - 1 do
+    local item = team:GetInv(i)
+    if not item.Cursed and not _DATA:GetItem(item.ID).CannotDrop then
+      eligible[#eligible + 1] = item
+    end
+  end
+  if #eligible == 0 then return end
+
+  local item = eligible[_DATA.Save.Rand:Next(#eligible) + 1]
+  item.Cursed = true
+  team:UpdateInv(item, item)
+  _DUNGEON:LogMsg(M_HELPERS.GetItemName("terrasphere_cursed_ring") .. " made " .. item:GetDisplayName() .. " sticky!")
+end
+
+function SINGLE_CHAR_SCRIPT.CursedSkull(owner, ownerChar, context, args)
+  local stats = { "mod_attack", "mod_defense", "mod_special_attack", "mod_special_defense", "mod_speed" }
+  local stat = stats[_DATA.Save.Rand:Next(#stats) + 1]
+  local battle = RogueEssence.Dungeon.BattleContext(RogueEssence.Dungeon.BattleActionType.None)
+  battle.User = context.User
+  battle.Target = context.User
+  TASK:WaitTask(PMDC.Dungeon.StatusStackBattleEvent(stat, false, false, -1):Apply(owner, ownerChar, battle))
+end
+
+function SINGLE_CHAR_SCRIPT.CursedFish(owner, ownerChar, context, args)
+  local team = _DUNGEON.ActiveTeam
+  if context.User ~= team.Leader then return end
+  local choices = {}
+  for member in luanet.each(team.Players) do
+    LTBL(member).CursedFishMove = nil
+    member:RefreshTraits()
+    if not member.Dead then
+      for i = 0, RogueEssence.Dungeon.CharData.MAX_SKILL_SLOTS - 1 do
+        local move = member.Skills[i].Element
+        if move.SkillNum ~= "" and not move.Sealed then
+          choices[#choices + 1] = { member = member, id = move.SkillNum }
+        end
+      end
+    end
+  end
+  if #choices == 0 then return end
+  local choice = choices[_DATA.Save.Rand:Next(#choices) + 1]
+  LTBL(choice.member).CursedFishMove = choice.id
+  choice.member:RefreshTraits()
+end
+
+function SINGLE_CHAR_SCRIPT.TerrainSeed(owner, ownerChar, context, args)
+  local user = context.User
+  if user.EquippedItem.ID ~= owner.ID then return end
+  TASK:WaitTask(user:DequipItem())
+
+  local battle = RogueEssence.Dungeon.BattleContext(RogueEssence.Dungeon.BattleActionType.None)
+  battle.User = user
+  battle.Target = user
+  local boost = PMDC.Dungeon.StatusStackBattleEvent(args.Stat, false, false, args.Amount)
+  TASK:WaitTask(boost:Apply(owner, ownerChar, battle))
 end

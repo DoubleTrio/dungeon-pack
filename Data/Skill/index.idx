@@ -71,6 +71,136 @@
 "Released": false,
 "Comment": "",
 "SortOrder": 168
+},
+"terrain_pulse": {
+"$type": "RogueEssence.Data.SkillDataSummary, RogueEssence",
+"Element": "normal",
+"Category": 2,
+"BasePower": 50,
+"BaseCharges": 10,
+"HitRate": 100,
+"RangeDescription": "Ally/Foe in 5-Tile Shot",
+"Description": {
+"DefaultText": "The user fires a pulse of energy. If grounded on Electric, Grassy, Misty, or Psychic Terrain, the move changes type and doubles in power.",
+"LocalTexts": {
+"fr": "Une attaque qui tire sa force des champs. Son type et sa puissance varient selon le champ actif.",
+"de": "Der Anwender nutzt die Kraft des aktiven Feldes für seinen Angriff. Der Typ und die Stärke der Attacke ändern sich je nach Art des aktiven Feldes.",
+"es": "El usuario ataca aprovechando la energía del campo activo, que determina tanto el tipo como la potencia del movimiento.",
+"it": "Chi la usa attacca sfruttando l’energia del terreno di lotta. Il tipo e la potenza della mossa variano a seconda dello stato del terreno stesso.",
+"ko": "필드의 힘을 빌려서 공격한다. 사용했을 때의 필드 상태에 따라서 기술 타입과 위력이 바뀐다.",
+"ja": "フィールドの　ちからを　かりて　こうげき。 つかったときの　フィールドのじょうたいに　よって わざの　タイプと　いりょくが　かわる。",
+"ja-jp": "フィールドの力を　借りて　攻撃。 使った時の　フィールドの状態に　よって 技の　タイプと　威力が　変わる。",
+"zh-hans": "借助场地的力量进行攻击。 视使出招式时场地状态不同， 招式的属性和威力会有所变化。",
+"zh-hant": "藉助場地的力量進行攻擊。 視使出招式時場地狀態不同， 招式的屬性和威力會有所變化。"
+}
+},
+"Name": {
+"DefaultText": "Terrain Pulse",
+"LocalTexts": {
+"fr": "Champlification",
+"de": "Feldimpuls",
+"es": "Pulso de Campo",
+"it": "Campopulsar",
+"ko": "대지의파동",
+"ja": "だいちのはどう",
+"ja-jp": "だいちのはどう",
+"zh-hans": "大地波动",
+"zh-hant": "大地波動"
+}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 805
+},
+"misty_explosion": {
+"$type": "RogueEssence.Data.SkillDataSummary, RogueEssence",
+"Element": "fairy",
+"Category": 2,
+"BasePower": -1,
+"BaseCharges": 5,
+"HitRate": -1,
+"RangeDescription": "User",
+"Description": {
+"DefaultText": "The user explodes, dealing half of each Pokémon’s current HP in damage, including its own. On Misty Terrain, the blast deals three quarters instead.",
+"LocalTexts": {}
+},
+"Name": {
+"DefaultText": "Misty Explosion",
+"LocalTexts": {
+"fr": "Explo-Brume",
+"de": "Nebelexplosion",
+"es": "Bruma Explosiva",
+"it": "Nebbioscoppio",
+"ko": "미스트버스트",
+"ja": "ミストバースト",
+"ja-jp": "ミストバースト",
+"zh-hans": "薄雾炸裂",
+"zh-hant": "薄霧炸裂"
+}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 802
+},
+"grassy_glide": {
+"$type": "RogueEssence.Data.SkillDataSummary, RogueEssence",
+"Element": "grass",
+"Category": 1,
+"BasePower": 55,
+"BaseCharges": 12,
+"HitRate": 100,
+"RangeDescription": "Foes in 4-Tile Piercing Dash",
+"Description": {
+"DefaultText": "The user dashes through foes in a straight line for 4 tiles. Base power rises from 55 to 80 on Grassy Terrain.",
+"LocalTexts": {}
+},
+"Name": {
+"DefaultText": "Grassy Glide",
+"LocalTexts": {
+"fr": "Gliss’Herbe",
+"de": "Grasrutsche",
+"es": "Fitoimpulso",
+"it": "Erboscivolata",
+"ko": "그래스슬라이더",
+"ja": "グラススライダー",
+"ja-jp": "グラススライダー",
+"zh-hans": "青草滑梯",
+"zh-hant": "青草滑梯"
+}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 803
+},
+"expanding_force": {
+"$type": "RogueEssence.Data.SkillDataSummary, RogueEssence",
+"Element": "psychic",
+"Category": 2,
+"BasePower": 50,
+"BaseCharges": 10,
+"HitRate": 100,
+"RangeDescription": "Foes in 4-Tile Area",
+"Description": {
+"DefaultText": "The user strikes all foes within 4 tiles with psychic energy. Its power increases on Psychic Terrain.",
+"LocalTexts": {}
+},
+"Name": {
+"DefaultText": "Expanding Force",
+"LocalTexts": {
+"fr": "Vaste Pouvoir",
+"de": "Flächenmacht",
+"es": "Vasta Fuerza",
+"it": "Vastenergia",
+"ko": "와이드포스",
+"ja": "ワイドフォース",
+"ja-jp": "ワイドフォース",
+"zh-hans": "广域战力",
+"zh-hant": "廣域戰力"
+}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 797
 }
 }
 }

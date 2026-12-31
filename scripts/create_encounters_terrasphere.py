@@ -7,6 +7,11 @@ SUPPORT = 1
 LEADER = 2 
 LONER = 3
 
+GENDER_UNKNOWN = -1
+GENDERLESS = 0
+MALE = 1
+FEMALE = 2
+
 roles_arr = ["Normal", "Support", "Leader", "Loner"]
 
 
@@ -486,25 +491,214 @@ if __name__ == "__main__":
         # In walls?
         # ('cursola', 0, 'wander_normal', 'weak_armor', ['future_sight', 'nasty_plot'], 28, 29, 9, 10, NORMAL, 10),
         # ('cursola', 0, 'wander_normal', 'forewarn', ['ice_beam', 'psyshock'], 28, 29, 9, 10, NORMAL, 10),
-        ('shuppet', 0, 'wander_normal', 'frisk', ['spite', 'disable'], 26, 27, 15, 16, NORMAL, 10),
-        ('shuppet', 0, 'wander_normal', 'frisk', ['night_shade', 'grudge'], 27, 28, 15, 16, NORMAL, 10),
+        ('shuppet', 0, 'retreater', 'frisk', ['spite', 'disable'], 26, 27, 15, 16, NORMAL, 10),
+        ('shuppet', 0, 'retreater', 'frisk', ['night_shade', 'grudge'], 27, 28, 15, 16, NORMAL, 10),
 
-        ('spiritomb', 0, 'wander_normal', 'pressure', ['pain_split', 'shadow_sneak', 'will_o_wisp'], 26, 27, 15, 16, NORMAL, 10),
-        ('spiritomb', 0, 'wander_normal', 'pressure', ['hypnosis', 'dream_eater'], 26, 27, 15, 16, NORMAL, 10),
+        ('spiritomb', 0, 'retreater', 'pressure', ['pain_split', 'shadow_sneak', 'will_o_wisp'], 26, 27, 15, 16, NORMAL, 10),
+        ('spiritomb', 0, 'retreater', 'pressure', ['hypnosis', 'dream_eater'], 26, 27, 15, 16, NORMAL, 10),
 
-        ('sandslash', 0, 'retreater', 'snow_cloak', ['iron_head', 'spikes'], 30, 31, 9, 10, NORMAL, 10),
-        ('sandslash', 0, 'retreater', 'snow_cloak', ['ice_ball', 'agility'], 30, 31, 9, 10, NORMAL, 10),
+        ('sandslash', 0, 'retreater', 'snow_cloak', ['iron_head', 'spikes'], 30, 31, 15, 16, NORMAL, 10),
+        ('sandslash', 0, 'retreater', 'snow_cloak', ['ice_ball', 'agility'], 30, 31, 15, 16, NORMAL, 10),
+# https://www.youtube.com/watch?v=-vMUt_Jr4bI
+        ('zoroark', 0, 'retreater', 'illusion', ['icy_wind', 'taunt', 'hex','will_o_wisp'], 30, 31, 9, 10, NORMAL, 10),
+        ('zoroark', 0, 'retreater', 'illusion', ['shadow_ball', 'memento'], 30, 31, 9, 10, NORMAL, 10),
 
-
-        ('castform', 0, 'retreater', 'forecast', ['weather_ball', 'powder_snow'], 28, 29, 9, 10, NORMAL, 10),
-        ('castform', 0, 'retreater', 'forecast', ['icy_wind', 'scald', 'thunder_wave'], 28, 29, 9, 10, NORMAL, 10),
+        ('castform', 0, 'retreater', 'forecast', ['weather_ball', 'powder_snow'], 28, 29, 15, 16, NORMAL, 10),
+        ('castform', 0, 'retreater', 'forecast', ['icy_wind', 'scald', 'thunder_wave'], 28, 29, 15, 16, NORMAL, 10),
 
         ('noctowl', 0, 'retreater', 'tinted_lens', ['acrobatics', 'aerial_ace', 'haze'], 28, 29, 9, 10, NORMAL, 10),
         ('noctowl', 0, 'retreater', 'tinted_lens', ['pluck', 'air_slash', 'hypnosis'], 28, 29, 9, 10, NORMAL, 10),
 
 
+        # 17 Hail
+        ('snover', 0, 'retreater', 'snow_warning', ['leech_seed', 'energy_ball', 'powder_snow'], 30, 31, 9, 10, NORMAL, 10),
+        ('piloswine', 0, 'retreater', 'thick_fat', ['ancient_power', 'freeze_dry', 'haze'], 28, 29, 9, 10, NORMAL, 10),
+        ('weavile', 0, 'retreater', 'pressure', ['nasty_plot', 'freeze_dry', 'chilling_water'], 28, 29, 9, 10, NORMAL, 10),
+
+        ('jynx', 0, 'retreater', 'forewarn', ['future_sight', 'nasty_plot'], 28, 29, 9, 10, NORMAL, 10),
+        ('jynx', 0, 'retreater', 'forewarn', ['ice_beam', 'psyshock'], 28, 29, 9, 10, NORMAL, 10),
+        ('sealeo', 0, 'retreater', 'ice_body', ['toxic', 'rest', 'whirlpool'], 32, 33, 9, 10, SUPPORT, 10),
+        
+        
+
+        # 18 Snow
+
+        ('shuppet', 0, 'retreater', 'frisk', ['spite', 'disable'], 26, 27, 15, 16, LONER, 10),
+        ('shuppet', 0, 'retreater', 'frisk', ['night_shade', 'grudge'], 27, 28, 15, 16, LONER, 10),
+
+        ('misdreavus', 0, 'wander_normal', '', ['curse', 'hex', 'will_o_wisp'], 27, 28, 14, 15, LONER, 10),
+        ('misdreavus', 0, 'wander_normal', '', ['taunt', 'memento'], 27, 28, 14, 15, LONER, 10),
 
 
+        # ('ursaring', 0, 'retreater', 'forecast', ['hammer_arm', 'thrash', 'taunt'], 28, 29, 9, 10, NORMAL, 10),
+        # ('ursaring', 0, 'retreater', 'forecast', ['rock_slide', 'body_slam', 'taunt'], 28, 29, 9, 10, NORMAL, 10),
+
+
+        ('ursaluna', 0, 'wander_normal', 'unnerve', ['superpower', 'scary_face', 'work_up'], 35, 36, 9, 10, LONER, 10, [], "sleep"),
+        # ('ursaring', 0, 'retreater', 'forecast', ['rock_slide', 'body_slam', 'taunt'], 28, 29, 9, 10, NORMAL, 10),
+
+        ('stantler', 0, 'retreater', 'intimidate', ['take_down', 'jump_kick'], 31, 32, 14, 15, LONER, 10),
+        ('stantler', 0, 'retreater', 'intimidate', ['hypnosis', 'nightmare'], 31, 32, 14, 15, LONER, 10),
+
+        # ('snorunt', 0, 'retreater', 'ice_body', ['powder_snow'], 27, 28, 14, 15, NORMAL, 10),
+        # ('snorunt', 0, 'retreater', 'ice_body', ['sing', 'protect', 'hex'], 27, 28, 14, 15, NORMAL, 10),
+
+        ('zoroark', 0, 'retreater', 'illusion', ['icy_wind', 'taunt', 'hex','will_o_wisp'], 30, 31, 9, 10, NORMAL, 10),
+        ('zoroark', 0, 'retreater', 'illusion', ['shadow_ball', 'memento'], 30, 31, 9, 10, NORMAL, 10),
+
+        ('mightyena', 0, 'retreater', 'intimidate', ['foul_play', 'embargo', 'taunt'], 31, 32, 9, 10, LONER, 10),
+        # ('mightyena', 0, 'retreater', 'intimidate', ['yawn', 'embargo', 'taunt', 'sucker_punch'], 28, 29, 9, 10, NORMAL, 10),
+
+        # 19 Hail
+
+
+        # ('castform', 0, 'retreater', 'forecast', ['weather_ball', 'double_team'], 25, 20, 9, 10, NORMAL, 10),
+        # ('glalie', 0, 'wander_normal', 'ice_body', ['protect', 'explosion', 'icicle_crash'], 25, 20, 9, 10, LONER, 10),
+        # ('froslass', 0, 'wander_normal', 'cursed_body', ['ice_beam', 'spite', 'destiny_bond'], 25, 20, 9, 10, NORMAL, 10),
+        # # ('floatzel', 0, 'wander_normal', 'swift_swim', ['ice_fang', 'ice_shard'], 25, 20, 9, 10, NORMAL, 10),
+        # ('dusclops', 0, 'wander_normal', 'pressure', ['curse', 'poltergeist'], 25, 20, 9, 10, LONER, 10),
+        # ('sealeo', 0, 'wander_normal', 'ice_body', ['icy_wind', 'brine', 'rollout'], 25, 20, 9, 10, NORMAL, 10),
+        # ('piloswine', 0, 'wander_normal', 'snow_cloak', ['bulldoze', 'take_down', 'ice_fang'], 25, 20, 9, 10, NORMAL, 10),
+        # ('azumarill', 0, 'wander_normal', 'thick_fat', ['belly_drum', 'aqua_jet'], 25, 20, 9, 10, NORMAL, 10),
+        
+        # glalie
+        # ('snorlax', 0, 'slow_wander_normal', 'gluttony', ['body_slam', 'yawn'], 25, 20, 9, 10, NORMAL, 10),
+        # ('grumpig', 0, 'wander_normal', 'gluttony', ['body_slam', 'yawn'], 25, 20, 9, 10, NORMAL, 10),
+        # ('miltank', 0, 'wander_normal', 'thick_fat', ['psybeam', 'charge_beam'], 25, 20, 9, 10, NORMAL, 10),
+        # ('glaceon', 0, 'wander_normal', 'snow_cloak', ['haze', 'mirror_coat', 'icy_wind'], 25, 20, 9, 10, NORMAL, 10),
+        # ('weavile', 0, 'retreater', 'pickpocket', ['night_slash', 'agility', 'ice_punch'], 25, 20, 9, 10, LONER, 10),
+        # ('sneasel', 1, 'wander_normal', 'thief', ['taunt', 'thief', 'embargo'], 25, 20, 9, 10, LONER, 10),
+        # ('sneasler', 0, 'wander_normal', 'unburdan', ['night_slash', 'agility', 'ice_punch'], 25, 20, 9, 10, LONER, 10),
+
+
+
+
+        # 20 Snow
+
+
+        # Snow and ice
+        # slowing
+        # snorunt, glalie, froslass, snover, abomasnow, vanillish
+        # vanilluxe, cryogonal, bergmite, avalugg, amaura
+
+        # Tundra and frozen coasts
+        # swinub, piloswine, mamoswine, sneasel, weavile, cubchoo
+        # beartic, delibird, sealeo, walrein, dewgong, lapras
+
+        # Ghosts
+        # haunter, gengar, misdreavus, mismagius, duskull, dusclops
+        # dusknoir, spiritomb, litwick, lampent, chandelure, phantump
+        # trevenant
+
+        # ('castform', 0, 'retreater', 'forecast', ['weather_ball', 'double_team'], 25, 20, 9, 10, NORMAL, 10),
+        # ('glalie', 0, 'wander_normal', 'ice_body', ['protect', 'explosion', 'icicle_crash'], 25, 20, 9, 10, LONER, 10),
+        # ('froslass', 0, 'wander_normal', 'cursed_body', ['ice_beam', 'spite', 'destiny_bond'], 25, 20, 9, 10, NORMAL, 10),
+        # # ('floatzel', 0, 'wander_normal', 'swift_swim', ['ice_fang', 'ice_shard'], 25, 20, 9, 10, NORMAL, 10),
+        # ('dusclops', 0, 'wander_normal', 'pressure', ['curse', 'poltergeist'], 25, 20, 9, 10, LONER, 10),
+        # ('sealeo', 0, 'wander_normal', 'ice_body', ['icy_wind', 'brine', 'rollout'], 25, 20, 9, 10, NORMAL, 10),
+        # ('piloswine', 0, 'wander_normal', 'snow_cloak', ['bulldoze', 'take_down', 'ice_fang'], 25, 20, 9, 10, NORMAL, 10),
+        # ('azumarill', 0, 'wander_normal', 'thick_fat', ['belly_drum', 'aqua_jet'], 25, 20, 9, 10, NORMAL, 10),
+        
+        # these are all randomized in order....
+        # 26
+        # 27 
+        # 28 
+        # 29
+        # 30
+
+        
+        # ('zoroark', 0, 'retreater', 'illusion', ['icy_wind', 'taunt', 'hex','will_o_wisp'], 30, 31, 9, 10, NORMAL, 10),
+        # ('zoroark', 0, 'retreater', 'illusion', ['shadow_ball', 'memento'], 30, 31, 9, 10, NORMAL, 10),
+
+        # ('mightyena', 0, 'retreater', 'intimidate', ['foul_play', 'embargo', 'taunt'], 31, 32, 9, 10, LONER, 10),
+
+
+        # Nature's Madness
+
+    ]
+
+    # species, form, tactic, ability, moves, level on first floor, role[, item, status, gender]
+    specific_spawns = [
+        # Floors 21-22
+        (20, 22, 10, [
+            ('salazzle', 0, 'wander_normal', '', ['venom_drench', 'flame_burst', 'venoshock'], 34, NORMAL,
+             'held_fickle_lens', None, FEMALE),
+            ('salandit', 0, 'wander_normal', 'corrosion', ['toxic', 'sweet_scent', 'protect', 'ember'], 36, NORMAL, None, None, MALE),
+            ('salandit', 0, 'wander_normal', 'corrosion', ['toxic', 'sweet_scent', 'protect', 'ember'], 36, NORMAL, None, None, MALE),
+        ]),
+        (20, 22, 10, [
+            ('rapidash', 0, 'wander_normal', 'flame_body', ['flare_blitz', 'drill_run'], 34, NORMAL),
+            ('ponyta', 0, 'wander_normal', 'flame_body', ['flame_charge', 'reflect', 'morning_sun', 'agility'], 36, NORMAL),
+            ('ponyta', 0, 'wander_normal', 'flame_body', ['flame_charge', 'reflect', 'morning_sun', 'agility'], 36, NORMAL),
+        ]),
+        (20, 22, 10, [
+            ('braixen', 0, 'wander_normal', 'magician', ['telekinesis', 'light_screen'], 35, SUPPORT),
+            ('braixen', 0, 'wander_normal', 'magician', ['fire_spin', 'psyshock'], 35, NORMAL),
+        ]),
+
+        # Floors 21-23
+        (20, 23, 10, [
+            ('magcargo', 0, 'wander_normal', 'weak_armor', ['lava_plume', 'earth_power'], 34, NORMAL),
+            ('slugma', 0, 'wander_normal', 'weak_armor', ['incinerate', 'will_o_wisp'], 36, NORMAL),
+            ('numel', 0, 'wander_normal', 'weak_armor', ['magnitude'], 36, NORMAL),
+        ]),
+        (20, 23, 10, [
+            ('houndoom', 0, 'wander_normal', 'weak_armor', ['nasty_plot', 'flamethrower', 'dark_pulse'], 34, NORMAL),
+            ('slugma', 0, 'wander_normal', 'weak_armor', ['lava_plume', 'endure'], 36, NORMAL),
+            ('houndour', 0, 'wander_normal', 'flash_fire', ['fire_spin', 'helping_hand'], 36, NORMAL),
+        ]),
+        (20, 23, 10, [
+            ('drifblim', 0, 'wander_normal', 'flare_boost', ['ominous_wind', 'air_slash'], 34, NORMAL),
+            ('drifloon', 0, 'retreater', 'unburden', ['wrap', 'trick'], 36, NORMAL),
+            ('drifloon', 0, 'retreater', 'unburden', ['wrap', 'endure'], 36, NORMAL),
+            ('drifloon', 0, 'retreater', 'unburden', ['wrap', 'hypnosis'], 36, NORMAL),
+        ]),
+
+
+        (20, 22, 10, [
+            ('turtonator', 0, 'wander_normal', 'shell_armor', ['shell_smash', 'dragon_pulse', 'explosion'], 48, LONER, None),
+        ]),
+
+        # Floors 22-23
+        (21, 23, 10, [
+            ('chandelure', 0, 'wander_normal', '', ['hex', 'mystical_fire'], 36, NORMAL),
+            ('lampent', 0, 'wander_normal', '', ['will_o_wisp', 'smog', 'pain_split'], 37, NORMAL),
+            ('litwick', 0, 'wander_normal', '', ['memento', 'toxic'], 38, NORMAL),
+        ]),
+        (21, 23, 10, [
+            ('ninetales', 0, 'wander_normal', '', ['fire_spin', 'hex'], 36, NORMAL),
+            ('vulpix', 0, 'wander_normal', 'flash_fire', ['will_o_wisp', 'confuse_ray', 'ember'], 38, NORMAL),
+        ]),
+
+        # Floors 23-24
+        (22, 24, 10, [
+            ('medicham', 0, 'wander_normal', 'pure_power', ['high_jump_kick', 'psych_up'], 38, NORMAL),
+            ('meditite', 0, 'wander_normal', 'telepathy', ['fake_out', 'vacuum_wave', 'quick_guard', 'work_up'], 40, NORMAL),
+            ('meditite', 0, 'wander_normal', 'telepathy', ['fake_out', 'vacuum_wave', 'quick_guard', 'work_up'], 40, NORMAL),
+        ]),
+
+        # Floors 24-25
+        (23, 25, 10, [
+            ('dugtrio', 1, 'wander_normal', '', ['earth_power', 'flash_cannon', 'ancient_power'], 40, NORMAL),
+            ('diglett', 1, 'wander_normal', '', ['metal_sound', 'dig'], 42, NORMAL),
+            ('diglett', 1, 'wander_normal', '', ['metal_sound', 'dig'], 42, NORMAL),
+        ]),
+        (23, 25, 10, [
+            ('marowak', 1, 'wander_normal', '', ['shadow_bone', 'skull_bash', 'belly_drum'], 40, NORMAL),
+            ('cubone', 0, 'wander_normal', '', ['bonemerang', 'rock_tomb'], 42, NORMAL),
+        ]),
+        (23, 25, 10, [
+            ('hawlucha', 0, 'wander_normal', 'unburden', ['flying_press', 'acrobatics', 'detect'], 41, LONER),
+        ]),
+        (23, 25, 10, [
+            ('altaria', 0, 'wander_normal', 'natural_cure', ['draco_meteor', 'haze', 'heat_wave'], 40, NORMAL),
+            ('swablu', 0, 'wander_normal', 'natural_cure', ['dragon_breath', 'mimic'], 42, NORMAL),
+            ('swablu', 0, 'wander_normal', 'natural_cure', ['mimic', 'agility'], 42, NORMAL),
+        ]),
+  
+        (23, 25, 10, [
+            ('tyranitar', 0, 'wander_normal', 'unnerve', ['knock_off', 'rock_slide'], 48, LONER, None, "sleep"),
+        ]),
     ]
 
     def create_monster_house(mon_name, form):
@@ -514,7 +708,7 @@ if __name__ == "__main__":
                     "Species": mon_name,
                     "Form": form,
                     "Skin": "",
-                    "Gender": -1
+                    "Gender": GENDER_UNKNOWN
                 },
                 "Level": {
                     "Min": 1,
@@ -601,11 +795,8 @@ if __name__ == "__main__":
         struct = create_monster_house(mon_name, 0)
         monster_house_result.append(struct)
 
-    def create_mon(mon):
-        name, form, tactic, ability, moves, min_lev, max_lev, min_floor, max_floor, role, rate = mon[0], mon[1], mon[2], mon[3], mon[4], mon[5], mon[6], mon[7], mon[8], mon[9], mon[10]
-        item_name = mon[11] if len(mon) > 11 else None
-        status_id = mon[12] if len(mon) > 12 else None
-
+    def create_spawn(name, form, tactic, ability, moves, min_lev, max_lev,
+                     item_name=None, status_id=None, gender=GENDER_UNKNOWN):
         spawn_features = [
             {
                 "$type": "PMDC.LevelGen.MobSpawnMovesOff, PMDC",
@@ -618,7 +809,7 @@ if __name__ == "__main__":
             {
                 "$type": "PMDC.LevelGen.MobSpawnLuaTable, PMDC",
                 "LuaTable": "{ TerrasphereRun = true }"
-            }
+            },
         ]
 
         if item_name:
@@ -663,34 +854,40 @@ if __name__ == "__main__":
                 "Statuses": status_entries
             })
 
-        base_structure = {
-            "Spawn": {
-                "Spawn": {
-                    "BaseForm": {
-                        "Species": name,
-                        "Form": form,
-                        "Skin": "",
-                        "Gender": -1
-                    },
-                    "Level": {
-                        "Min": min_lev,
-                        "Max": max_lev
-                    },
-                    "SpecifiedSkills": moves,
-                    "Intrinsic": ability,
-                    "Tactic": tactic,
-                    "SpawnConditions": [],
-                    "SpawnFeatures": spawn_features
-                },
-                "Role": role
-            },
-            "Rate": rate,
-            "Range": {
-                "Min": min_floor,
-                "Max": max_floor
-            }
+        return {
+            "BaseForm": {"Species": name, "Form": form, "Skin": "", "Gender": gender},
+            "Level": {"Min": min_lev, "Max": max_lev},
+            "SpecifiedSkills": moves,
+            "Intrinsic": ability,
+            "Tactic": tactic,
+            "SpawnConditions": [],
+            "SpawnFeatures": spawn_features,
         }
-        return base_structure
+
+    def create_mon(mon):
+        min_floor, max_floor, role, rate = mon[7:11]
+        spawn = create_spawn(*mon[:7], *mon[11:13])
+        return {
+            "Spawn": {"Spawn": spawn, "Role": role},
+            "Rate": rate,
+            "Range": {"Min": min_floor, "Max": max_floor},
+        }
+
+    def create_team(min_floor, max_floor, rate, members, floor):
+        if not members or min_floor >= max_floor:
+            raise ValueError("A team needs members and a nonempty floor range")
+        spawns = []
+        for member in members:
+            level, role = member[5:7]
+            if role not in (NORMAL, SUPPORT, LEADER, LONER):
+                raise ValueError(f"Invalid role for {member[0]}: {role}")
+            level += 2 * (floor - min_floor)
+            spawns.append(create_spawn(*member[:5], level, level + 1, *member[7:]))
+        return {
+            "Spawn": {"Explorer": False, "Spawns": spawns},
+            "Rate": rate,
+            "Range": {"Min": floor, "Max": floor + 1},
+        }
 
     mons.sort(key=lambda item: (item[-4], item[0]))
     result = []
@@ -703,7 +900,13 @@ if __name__ == "__main__":
     with open('../Data/Zone/the_terrasphere.json', 'r', encoding='utf-8-sig') as file:
         data = json.load(file)
 
-    data['Object']['Segments'][1]["ZoneSteps"][4]["Spawns"] = result
+    spawn_step = data['Object']['Segments'][1]["ZoneSteps"][4]
+    spawn_step["Spawns"] = result
+    spawn_step["SpecificSpawns"] = [
+        create_team(*team, floor)
+        for team in specific_spawns
+        for floor in range(team[0], team[1])
+    ]
 
     # data['Object']['Segments'][0]["ZoneSteps"][5]["Mobs"] = monster_house_result
 
@@ -757,26 +960,6 @@ if __name__ == "__main__":
         # beartic
         # s
         # froslass
-
-        # ('castform', 0, 'retreater', 'forecast', ['weather_ball', 'double_team'], 25, 20, 9, 10, NORMAL, 10),
-        # ('glalie', 0, 'wander_normal', 'ice_body', ['protect', 'explosion', 'icicle_crash'], 25, 20, 9, 10, LONER, 10),
-        # ('froslass', 0, 'wander_normal', 'cursed_body', ['ice_beam', 'spite', 'destiny_bond'], 25, 20, 9, 10, NORMAL, 10),
-        # # ('floatzel', 0, 'wander_normal', 'swift_swim', ['ice_fang', 'ice_shard'], 25, 20, 9, 10, NORMAL, 10),
-        # ('dusclops', 0, 'wander_normal', 'pressure', ['curse', 'poltergeist'], 25, 20, 9, 10, LONER, 10),
-        # ('sealeo', 0, 'wander_normal', 'ice_body', ['icy_wind', 'brine', 'rollout'], 25, 20, 9, 10, NORMAL, 10),
-        # ('piloswine', 0, 'wander_normal', 'snow_cloak', ['bulldoze', 'take_down', 'ice_fang'], 25, 20, 9, 10, NORMAL, 10),
-        # ('azumarill', 0, 'wander_normal', 'thick_fat', ['belly_drum', 'aqua_jet'], 25, 20, 9, 10, NORMAL, 10),
-        
-        # glalie
-        # ('snorlax', 0, 'slow_wander_normal', 'gluttony', ['body_slam', 'yawn'], 25, 20, 9, 10, NORMAL, 10),
-        # ('grumpig', 0, 'wander_normal', 'gluttony', ['body_slam', 'yawn'], 25, 20, 9, 10, NORMAL, 10),
-        # ('miltank', 0, 'wander_normal', 'thick_fat', ['psybeam', 'charge_beam'], 25, 20, 9, 10, NORMAL, 10),
-        # ('glaceon', 0, 'wander_normal', 'snow_cloak', ['haze', 'mirror_coat', 'icy_wind'], 25, 20, 9, 10, NORMAL, 10),
-        # ('weavile', 0, 'retreater', 'pickpocket', ['night_slash', 'agility', 'ice_punch'], 25, 20, 9, 10, LONER, 10),
-        # ('sneasel', 1, 'wander_normal', 'thief', ['taunt', 'thief', 'embargo'], 25, 20, 9, 10, LONER, 10),
-        # ('sneasler', 0, 'wander_normal', 'unburdan', ['night_slash', 'agility', 'ice_punch'], 25, 20, 9, 10, LONER, 10),
-
-
 
         # ('heracross', 0, 'wander_normal', '', ['pouce', 'brick_break'], 25, 26, 9, 10, NORMAL, 10),
       
@@ -1257,38 +1440,7 @@ if __name__ == "__main__":
         # ('snorunt', 0, 'wander_normal', 'snow_cloak', ['powder_snow'], 25, 20, 9, 10, NORMAL, 10),
 
 
-        # 17 Hail
-        # ('snover', 0, 'retreater', 'snow_warning', ['leech_seed', 'energy_ball', 'powder_snow'], 28, 29, 9, 10, NORMAL, 10),
-        # ('piloswine', 0, 'retreater', 'thick_fat', ['ancient_power', 'freeze_dry', 'haze'], 28, 29, 9, 10, NORMAL, 10),
-        # ('weavile', 0, 'retreater', 'pressure', ['nasty_plot', 'freeze_dry', 'chilling_water'], 28, 29, 9, 10, NORMAL, 10),
-
-        # ('jynx', 0, 'retreater', 'forewarn', ['future_sight', 'nasty_plot'], 28, 29, 9, 10, NORMAL, 10),
-        # ('jynx', 0, 'retreater', 'forewarn', ['ice_beam', 'psyshock'], 28, 29, 9, 10, NORMAL, 10),
-
-
-
-
-
-        # # 18 Snow
-        # ('misdreavus', 0, 'wander_normal', '', ['curse', 'hex', 'will_o_wisp'], 27, 28, 14, 15, NORMAL, 10),
-        # ('misdreavus', 0, 'wander_normal', '', ['taunt', 'memento'], 27, 28, 14, 15, NORMAL, 10),
-
-
-        # ('ursaring', 0, 'retreater', 'forecast', ['hammer_arm', 'thrash', 'taunt'], 28, 29, 9, 10, NORMAL, 10),
-        # ('ursaring', 0, 'retreater', 'forecast', ['rock_slide', 'body_slam', 'taunt'], 28, 29, 9, 10, NORMAL, 10),
-
-        # ('stantler', 0, 'retreater', 'intimidate', ['take_down', 'jump_kick'], 27, 28, 14, 15, NORMAL, 10),
-        # ('stantler', 0, 'retreater', 'intimidate', ['hypnosis', 'nightmare'], 27, 28, 14, 15, NORMAL, 10),
-
-        # ('snorunt', 0, 'retreater', 'ice_body', ['powder_snow'], 27, 28, 14, 15, NORMAL, 10),
-        # ('snorunt', 0, 'retreater', 'ice_body', ['sing', 'protect', 'hex'], 27, 28, 14, 15, NORMAL, 10),
-
-        # ('zoroark', 0, 'retreater', 'illusion', ['icy_wind', 'taunt', 'hex','will_o_wisp'], 30, 31, 9, 10, NORMAL, 10),
-        # ('zoroark', 0, 'retreater', 'illusion', ['shadow_ball', 'memento'], 30, 31, 9, 10, NORMAL, 10),
-
-        # ('mightyena', 0, 'retreater', 'intimidate', ['foul_play', 'snarl', 'taunt'], 28, 29, 9, 10, NORMAL, 10),
-        # ('mightyena', 0, 'retreater', 'intimidate', ['yawn', 'embargo', 'taunt', 'sucker_punch'], 28, 29, 9, 10, NORMAL, 10),
-
+   
 
         # # Hold berry?
         # ('greedent', 0, 'retreater', 'cheek_pouch', ['curse', 'body_press', 'seed_bomb'], 28, 29, 9, 10, NORMAL, 10, ["sitrus_berry", "oran_berry"]),

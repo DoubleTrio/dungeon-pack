@@ -9,9 +9,9 @@ EnchantmentStatus = {
 }
 
 AchievementStatus = {
-  Hidden         = 0,
-  Visible        = 1,
-  Achieved       = 2
+  Hidden = 0,
+  Visible = 1,
+  Achieved = 2
 }
 
 
@@ -128,12 +128,13 @@ M_HELPERS = {
     return "[color=" .. color .. "]" .. text .. "[color]"
   end,
 
-  GiftItemToInventory = function(item_id, amount)
+  GiftItemToInventory = function(item_id, amount, fanfare)
     local orig_settings = UI:ExportSpeakerSettings()
     local inv_item = RogueEssence.Dungeon.InvItem(item_id, false, amount)
 
     GAME:GivePlayerItem(inv_item)
-    SOUND:PlayFanfare("Fanfare/Item")
+    local sound = fanfare or "Fanfare/Item"
+    SOUND:PlayFanfare(sound)
 
     UI:ResetSpeaker(false)
     UI:SetCenter(true)
@@ -348,7 +349,21 @@ M_HELPERS = {
   end,
 
 
-  GiveInventoryItemsToPlayer = function(items)
+  CanMakeBagRoom = function(slots)
+    local team = _DATA.Save.ActiveTeam
+    local available = _ZONE.CurrentZone.BagSize
+    for i = 0, team:GetInvCount() - 1 do
+      if _DATA:GetItem(team:GetInv(i).ID).CannotDrop then available = available - 1 end
+    end
+    for member in luanet.each(team.Players) do
+      local id = member.EquippedItem.ID
+      if id ~= "" and _DATA:GetItem(id).CannotDrop then available = available - 1 end
+    end
+    return available >= slots
+  end,
+
+  MakeBagRoom = function(slots)
+    if not M_HELPERS.CanMakeBagRoom(slots) then return false end
     local orig_settings = UI:ExportSpeakerSettings()
     local filter = function(inv_slot)
       local slot = inv_slot.Slot
@@ -366,31 +381,8 @@ M_HELPERS = {
     end
 
 
-    -- local items_to_receive = { {
-    --   Item = "apricorn_big",
-    --   Amount = 1
-    -- }, {
-    --   Item = "ammo_stick",
-    --   Amount = 3
-    -- } }
-
-    local amount = #items
-
-    local bag_cap = _ZONE.CurrentZone.BagSize
+    local bag_cap = _ZONE.CurrentZone.BagSize - slots
     local bag_count = GAME:GetPlayerBagCount() + GAME:GetPlayerEquippedCount()
-
-    _ZONE.CurrentZone.BagSize = _ZONE.CurrentZone.BagSize + amount
-
-    for _, entry in ipairs(items) do
-      print("Here is the item to give: " .. entry.Item .. " x" .. tostring(entry.Amount))
-      M_HELPERS.GiftItemToInventory(entry.Item, entry.Amount)
-    end
-
-    _ZONE.CurrentZone.BagSize = _ZONE.CurrentZone.BagSize - amount
-
-    bag_cap = _ZONE.CurrentZone.BagSize
-    bag_count = GAME:GetPlayerBagCount() + GAME:GetPlayerEquippedCount()
-
     while bag_count > bag_cap do
       local diff = bag_count - bag_cap
 
@@ -422,6 +414,21 @@ M_HELPERS = {
       bag_count = GAME:GetPlayerBagCount() + GAME:GetPlayerEquippedCount()
     end
     UI:ImportSpeakerSettings(orig_settings)
+    return true
+  end,
+
+  GiveInventoryItemsToPlayer = function(items)
+    local amount = #items
+
+    _ZONE.CurrentZone.BagSize = _ZONE.CurrentZone.BagSize + amount
+
+    for _, entry in ipairs(items) do
+      M_HELPERS.GiftItemToInventory(entry.Item, entry.Amount)
+    end
+
+    _ZONE.CurrentZone.BagSize = _ZONE.CurrentZone.BagSize - amount
+
+    M_HELPERS.MakeBagRoom(0)
   end,
 
   LoadTeam = function(key)
@@ -756,6 +763,10 @@ M_HELPERS = {
 
 
     -- end
+    SV.Terrasphere.Treasure = SV.Terrasphere.Treasure or {}
+    local treasure = SV.Terrasphere.Treasure
+    treasure.Uses = treasure.Uses or 0
+
     SV.Terrasphere.CheckpointEnchantmentOffers = SV.Terrasphere.CheckpointEnchantmentOffers
       or {Checkpoint = -1, Player = {}, Enemy = {}}
     SV.Terrasphere.EnemyEnchantments = SV.Terrasphere.EnemyEnchantments or {}

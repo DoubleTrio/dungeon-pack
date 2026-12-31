@@ -1,5 +1,6 @@
 import os
 import subprocess
+from tempfile import TemporaryDirectory
 from dataclasses import dataclass
 from typing import Optional
 from mutagen.oggvorbis import OggVorbis
@@ -37,6 +38,19 @@ def write_tags(file_path, track: OggTrack):
     audio.save()
 
 
+def convert_audio(source, output_file, track):
+    with TemporaryDirectory(dir=os.path.dirname(output_file) or ".") as folder:
+        pending = os.path.join(folder, "converted.ogg")
+        subprocess.run([
+            "ffmpeg", "-v", "error", "-nostdin", "-i", source,
+            "-vn", "-ac", "2", "-c:a", "vorbis", "-strict", "experimental",
+            "-b:a", "160k", pending
+        ], check=True)
+        write_tags(pending, track)
+        os.replace(pending, output_file)
+    os.remove(source)
+
+
 def download_youtube_audio(track: OggTrack, output_dir="./output"):
     try:
         cmd_download = [
@@ -53,20 +67,8 @@ def download_youtube_audio(track: OggTrack, output_dir="./output"):
             key=os.path.getctime,
         )
 
-        # base, _ = os.path.splitext(latest_file)
         output_file = os.path.join(output_dir, f"{track.title}.ogg")
-
-        cmd_convert = [
-            "ffmpeg", "-y",
-            "-i", latest_file,
-            "-codec:a", "libvorbis",
-            "-qscale:a", "5",
-            output_file
-        ]
-        subprocess.run(cmd_convert, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
-        os.remove(latest_file)
-
-        write_tags(output_file, track)
+        convert_audio(latest_file, output_file, track)
         print(f"Saved: {output_file}")
     except Exception as e:
         print(f"Error processing {track.url}: {e}")
@@ -193,13 +195,23 @@ if __name__ == "__main__":
         #     loop_length=7605466-4165009,
         # ),
 
+        # OggTrack(
+        #     url="https://www.youtube.com/watch?v=qugtXLaHdGg",
+        #     title="Raise Up Your Bat",
+        #     artist="Josha~",
+        #     album="Deltrune",
+        #     loop_start=4165009,
+        #     loop_length=7605466-4165009,
+        # ),
+        
+
         OggTrack(
-            url="https://www.youtube.com/watch?v=qugtXLaHdGg",
-            title="Raise Up Your Bat",
-            artist="Josha~",
-            album="Deltrune",
-            loop_start=4165009,
-            loop_length=7605466-4165009,
+            url="https://www.youtube.com/watch?v=dndqlYg5fL8",
+            title="Marvel of the Landmass",
+            artist="Danirbu",
+            album="Original Soundtrack",
+            loop_start=1336126,
+            loop_length=6829713,
         ),
 
 

@@ -3,6 +3,9 @@ require 'trios_dungeon_pack.terrasphere.enchantments.enchants'
 
 Guid = luanet.import_type('System.Guid')
 StackType = luanet.import_type('RogueEssence.Dungeon.StackState')
+BasePowerStateType = luanet.import_type('RogueEssence.Dungeon.BasePowerState')
+DmgMultType = luanet.import_type('PMDC.Dungeon.DmgMult')
+HPDmgMultType = luanet.import_type('PMDC.Dungeon.HPDmgMult')
 DamageDealtType = luanet.import_type('PMDC.Dungeon.DamageDealt')
 TotalDamageDealtType = luanet.import_type('PMDC.Dungeon.TotalDamageDealt')
 CountDownStateType = luanet.import_type('RogueEssence.Dungeon.CountDownState')
@@ -1533,11 +1536,26 @@ function BATTLE_SCRIPT.TerrasphereOverflow(owner, ownerChar, context, args)
   local hp_lost = context:GetContextStateInt(luanet.ctype(HPLostType), 0)
   local excess = math.max(0, damage - hp_lost)
   local reflected = math.floor(excess / 2)
-  -- print(string.format("Overflow: damage=%d, HP lost=%d, excess=%d, reflected=%d",
-  --   damage, hp_lost, excess, reflected))
   if reflected <= 0 then return end
 
   TASK:WaitTask(context.User:InflictDamage(reflected))
+end
+
+
+
+function BATTLE_SCRIPT.TerrasphereHAX(owner, ownerChar, context, args)
+  
+  if context.ActionType ~= RogueEssence.Dungeon.BattleActionType.Skill then return end
+  if context.User.MemberTeam.MapFaction ~= RogueEssence.Dungeon.Faction.Foe then return end
+  if context.Target.Dead or context.Target.MemberTeam == context.User.MemberTeam then return end
+  if context:GetContextStateInt(luanet.ctype(DamageDealtType), 0) <= 0 then return end
+
+  local hax_statuses = { "burn", "paralyze", "freeze", "poison" }
+  if _DATA.Save.Rand:Next(100) >= args.Chance then return end
+
+  local status_id = hax_statuses[_DATA.Save.Rand:Next(#hax_statuses) + 1]
+  local status = PMDC.Dungeon.StatusBattleEvent(status_id, true, true, false, false)
+  TASK:WaitTask(status:Apply(owner, ownerChar, context))
 end
 
 function BATTLE_SCRIPT.TerrasphereFearAttack(owner, ownerChar, context, args)
@@ -1559,4 +1577,179 @@ function BATTLE_SCRIPT.TerrasphereHitHiddenTrap(owner, ownerChar, context, args)
   
   local enchant = EnemyEnchantmentRegistry:Get("WATCH_YOUR_STEP_ENEMY")
   enchant:restore_hidden_trap(tile.Effect)
+end
+
+function BATTLE_SCRIPT.CursedEye(owner, ownerChar, context, args)
+  if context.ActionType == RogueEssence.Dungeon.BattleActionType.Skill and context.UsageSlot >= 0 then
+    TASK:WaitTask(PMDC.Dungeon.MultiplyAccuracyEvent(args.Num, args.Den):Apply(owner, ownerChar, context))
+  end
+end
+
+function BATTLE_SCRIPT.CursedDamage(owner, ownerChar, context, args)
+  context:AddContextStateMult(luanet.ctype(DmgMultType), false, args.Num, args.Den)
+  context:AddContextStateMult(luanet.ctype(HPDmgMultType), false, args.Num, args.Den)
+end
+
+function BATTLE_SCRIPT.CursedBall(owner, ownerChar, context, args)
+  if context.ActionType ~= RogueEssence.Dungeon.BattleActionType.Skill then return end
+  local slot = context.UsageSlot
+  if slot < 0 or slot >= RogueEssence.Dungeon.CharData.MAX_SKILL_SLOTS then return end
+  if context.User.Skills[slot].Element.Charges > 0 and _DATA.Save.Rand:Next(100) < 25 then
+    BATTLE_SCRIPT.SubtractPPEvent(owner, ownerChar, context, { Amount = 1 })
+  end
+end
+
+function BATTLE_SCRIPT.CursedBlast(owner, ownerChar, context, args)
+  if context.Target ~= context.User then
+    TASK:WaitTask(PMDC.Dungeon.CutHPDamageEvent(2):Apply(owner, ownerChar, context))
+  end
+end
+
+function BATTLE_SCRIPT.CursedConcoction(owner, ownerChar, context, args)
+  local target = context.Target
+  if target.Dead or target.HP <= 0 or target.MemberTeam ~= _DUNGEON.ActiveTeam then return end
+  if context:GetContextStateInt(luanet.ctype(DamageDealtType), 0) <= 0 then return end
+  local team = target.MemberTeam
+  for i = 0, team:GetInvCount() - 1 do
+    if team:GetInv(i).ID == "terrasphere_cursed_concoction" then
+      if _DATA.Save.Rand:Next(100) >= 5 then return end
+      team:RemoveFromInv(i)
+      local skill = _DATA:GetSkill("explosion")
+      local blast = PMDC.Dungeon.InvokeAttackEvent()
+      blast.HitboxAction = skill.HitboxAction
+      blast.Explosion = RogueEssence.Dungeon.ExplosionData(skill.Explosion)
+      blast.Explosion.Range = 1
+      blast.NewData = RogueEssence.Data.BattleData(skill.Data)
+      blast.NewData.BeforeHits:Clear()
+      blast.NewData.OnHits:Clear()
+      blast.NewData.OnHits:Add(-1, RogueEssence.Dungeon.BattleScriptEvent("CursedBlast", "{}"))
+      blast.Msg = RogueEssence.StringKey("MSG_TERRASPHERE_CURSED_EXPLODE")
+      local ability_temp = RogueEssence.Dungeon.Intrinsic("aftermath")
+      TASK:WaitTask(blast:Apply(
+        ability_temp,
+        target,
+        RogueEssence.Dungeon.SingleCharContext(target, true)
+      ))
+      if not target.Dead then target.HP = 1 end
+      return
+    end
+  end
+end
+
+
+
+function BATTLE_SCRIPT.TerrainPulse(owner, ownerChar, context, args)
+
+
+
+  local terrain_pulse_types = {
+    electric_terrain = {
+      element = "electric",
+      anim = "TerrainPulseElectric",
+      hit = "TerrainPulseElectricHit",
+    },
+    grassy_terrain = {
+      element = "grass",
+      anim = "TerrainPulseGrass",
+      hit = "Energy_Ball_Hit",
+    },
+    misty_terrain = {
+      element = "fairy",
+      anim = "TerrainPulseFairy",
+      hit = "TerrainPulseFairyHit",
+    },
+    psychic_terrain = {
+      element = "psychic",
+      anim = "TerrainPulsePsychic",
+      hit = "TerrainPulsePsychicHit",
+    },
+  }
+  local terrain
+  for id, variant in pairs(terrain_pulse_types) do
+    if _ZONE.CurrentMap.Status:ContainsKey(id) then
+      terrain = variant
+      break
+    end
+  end
+  if not terrain then return end
+
+  local types = PMDC.Dungeon.PreTypeEvent
+
+  -- check for ground types and levitate users -- they don't get the benefits!
+  if types.GetDualEffectiveness(nil, context.User, "ground") <= types.N_E_2 then return end
+
+  local power = context.Data.SkillStates:GetWithDefault(luanet.ctype(BasePowerStateType))
+  power.Power = power.Power * 2
+  context.Data.Element = terrain.element
+
+  -- assign each corresponding animations
+  context.HitboxAction.Anim.AnimIndex = terrain.anim
+  context.Data.HitFX.Emitter.Anim.Anim.AnimIndex = terrain.hit
+end
+
+function BATTLE_SCRIPT.MistyExplosionDamage(owner, ownerChar, context, args)
+  local hp_fraction = 2
+  -- context.Target.HP * (HPFraction - 1) / HPFraction
+  if _ZONE.CurrentMap.Status:ContainsKey("misty_terrain") then
+    hp_fraction = 4
+  end
+
+  local damage = PMDC.Dungeon.CutHPDamageEvent(hp_fraction)
+  TASK:WaitTask(damage:Apply(owner, ownerChar, context))
+end
+
+function BATTLE_SCRIPT.TerrainPower(owner, ownerChar, context, args)
+  if not _ZONE.CurrentMap.Status:ContainsKey(args.Terrain) then return end
+
+  local power = context.Data.SkillStates:GetWithDefault(luanet.ctype(BasePowerStateType))
+  power.Power = args.Power
+end
+
+
+function BATTLE_SCRIPT.ChooseTerrasphereTerrain(owner, ownerChar, context, args)
+
+  local terrasphere_terrains = {
+    { id = "electric_terrain", icon = "\u{E084}" },
+    { id = "grassy_terrain", icon = "\u{E08A}" },
+    { id = "misty_terrain", icon = "\u{E085}" },
+    { id = "psychic_terrain", icon = "\u{E08F}" },
+  }
+  local treasure = SV.Terrasphere.Treasure
+
+  local remaining = args.MaxUses - treasure.Uses
+  if remaining <= 0 then
+    if _DATA.CurrentReplay == nil then
+      UI:ResetSpeaker()
+      UI:WaitShowDialogue(M_HELPERS.GetItemName(context.Item.ID) .. " rests...")
+    end
+    context.CancelState.Cancel = true
+    context.TurnCancel.Cancel = true
+    return
+  end
+
+  local choices = {}
+  for i, terrain in ipairs(terrasphere_terrains) do
+    choices[i] = terrain.icon .. " " .. _DATA:GetMapStatus(terrain.id).Name:ToLocal()
+  end
+  table.insert(choices, "Cancel")
+  UI:ResetSpeaker()
+  UI:BeginChoiceMenu(string.format("Which terrain do you desire?"), choices, 1, #choices)
+  UI:WaitForChoice()
+  local terrain = terrasphere_terrains[UI:ChoiceResult()]
+  if not terrain then
+    context.CancelState.Cancel = true
+    context.TurnCancel.Cancel = true
+    return
+  end
+  local event = RogueEssence.Dungeon.BattleScriptEvent("ApplyTerrasphereTerrain", string.format("{ Terrain = '%s' }", terrain.id))
+
+  context.Data.OnActions:Add(0, event)
+end
+
+function BATTLE_SCRIPT.ApplyTerrasphereTerrain(owner, ownerChar, context, args)
+  local status = RogueEssence.Dungeon.MapStatus(args.Terrain)
+  status:LoadFromData()
+  TASK:WaitTask(_DUNGEON:AddMapStatus(status))
+  local treasure = SV.Terrasphere.Treasure
+  treasure.Uses = treasure.Uses + 1
 end

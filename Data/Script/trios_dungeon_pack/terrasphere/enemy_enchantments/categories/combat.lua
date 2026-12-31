@@ -3,15 +3,56 @@ local EnchantmentRarity = require 'trios_dungeon_pack.terrasphere.enchantments.r
 local helpers = require 'trios_dungeon_pack.terrasphere.enemy_enchantments.helpers'
 local group = {}
 
+function group.Explode(add)
+  add({
+    id = "EXPLODE_ENEMY",
+    name = "Explode",
+    rarity = EnchantmentRarity.Common,
+    description = "Enemies explode when fainting.",
+    set_active_effects = function(self, active_effect, zone_context)
+      helpers.AddStatusHooks(active_effect, self.id, "terrasphere_aftermath")
+    end,
+  })
+end
+
 function group.HAX(add)
   add({
     id = "HAX_ENEMY",
     name = "HAX",
     rarity = EnchantmentRarity.Common,
+    chance = 25,
+    description = "Enemy attacks have a {chance} chance to inflict burn, paralysis, freeze, or poison.",
+    description_vars = {
+      chance = { field = "chance", format = "percent", color = PMDColor.Red },
+    },
+    set_active_effects = function(self, active_effect, zone_context)
+      active_effect.OnHits:Add(5, RogueEssence.Dungeon.BattleScriptEvent("TerrasphereHAX",
+        Serpent.line({ Chance = self.chance })))
+    end,
+  })
+end
+
+function group.HeavenlyBlessing(add)
+  add({
+    id = "HEAVENLY_BLESSING_ENEMY",
+    name = "Heavenly Blessing",
+    rarity = EnchantmentRarity.Common,
+    description = "Enemy moves are twice as likely to trigger their additional effects.",
+    set_active_effects = function(self, active_effect, zone_context)
+      helpers.AddStatusHooks(active_effect, self.id, "terrasphere_heavenly_blessing")
+    end,
+  })
+end
+
+function group.WeakPoint(add)
+  add({
+    id = "WEAK_POINT_ENEMY",
+    name = "Weak Point",
+    rarity = EnchantmentRarity.Common,
     description = "Enemies have an extra {crit} critical-hit chance",
     description_vars = { crit = { value = 25, format = "percent", color = PMDColor.Cyan } },
     set_active_effects = function(self, active_effect, zone_context)
-      helpers.AddStatusHooks(active_effect, self.id, "terrasphere_hax")
+      helpers.AddStatusHooks(active_effect, self.id, "terrasphere_weak_point")
     end,
   })
 end
@@ -70,6 +111,25 @@ function group.Longsighted(add)
     description_vars = { range = { value = 1, format = "number", color = PMDColor.Red } },
     set_active_effects = function(self, active_effect, zone_context)
       helpers.AddStatusHooks(active_effect, self.id, "terrasphere_longsighted")
+    end,
+  })
+end
+
+function group.ExtremelyMoody(add)
+  add({
+    id = "EXTREMELY_MOODY_ENEMY",
+    name = "Extremely Moody",
+    rarity = EnchantmentRarity.Common,
+    stages = 3,
+    description = "Each enemy starts with one random stat raised by {up} stages and another lowered by {down} stages.",
+    description_vars = {
+      up = { field = "stages", format = "number", color = PMDColor.Red },
+      down = { field = "stages", format = "number", color = PMDColor.Cyan },
+    },
+    set_active_effects = function(self, active_effect, zone_context)
+      local args = Serpent.line({ EnchantmentID = self.id, Stages = self.stages })
+      active_effect.OnMapStarts:Add(2, RogueEssence.Dungeon.SingleCharScriptEvent("TerrasphereExtremelyMoody", args))
+      active_effect.OnTurnStarts:Add(2, RogueEssence.Dungeon.SingleCharScriptEvent("TerrasphereExtremelyMoody", args))
     end,
   })
 end

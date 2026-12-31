@@ -2814,6 +2814,134 @@
 "Comment": "",
 "SortOrder": 13
 },
+"terrasphere_cursed_eye": {
+"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+"Icon": 10,
+"UsageType": 8,
+"States": [],
+"MaxStack": 0,
+"CannotDrop": true,
+"BagEffect": true,
+"Name": {
+"DefaultText": "Cursed Eye",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 17
+},
+"terrasphere_cursed_tooth": {
+"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+"Icon": 10,
+"UsageType": 8,
+"States": [],
+"MaxStack": 0,
+"CannotDrop": true,
+"BagEffect": true,
+"Name": {
+"DefaultText": "Cursed Tooth",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 17
+},
+"terrasphere_cursed_feather": {
+"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+"Icon": 10,
+"UsageType": 8,
+"States": [],
+"MaxStack": 0,
+"CannotDrop": true,
+"BagEffect": true,
+"Name": {
+"DefaultText": "Cursed Feather",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 17
+},
+"terrasphere_cursed_skull": {
+"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+"Icon": 10,
+"UsageType": 8,
+"States": [],
+"MaxStack": 0,
+"CannotDrop": true,
+"BagEffect": true,
+"Name": {
+"DefaultText": "Cursed Skull",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 17
+},
+"terrasphere_cursed_fish": {
+"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+"Icon": 10,
+"UsageType": 8,
+"States": [],
+"MaxStack": 0,
+"CannotDrop": true,
+"BagEffect": true,
+"Name": {
+"DefaultText": "Cursed Fish",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 17
+},
+"terrasphere_cursed_ring": {
+"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+"Icon": 10,
+"UsageType": 8,
+"States": [],
+"MaxStack": 0,
+"CannotDrop": true,
+"BagEffect": true,
+"Name": {
+"DefaultText": "Cursed Ring",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 17
+},
+"terrasphere_cursed_concoction": {
+"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+"Icon": 10,
+"UsageType": 8,
+"States": [],
+"MaxStack": 0,
+"CannotDrop": true,
+"BagEffect": true,
+"Name": {
+"DefaultText": "Cursed Concoction",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 17
+},
+"terrasphere_cursed_ball": {
+"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+"Icon": 10,
+"UsageType": 8,
+"States": [],
+"MaxStack": 0,
+"CannotDrop": true,
+"BagEffect": true,
+"Name": {
+"DefaultText": "Cursed Ball",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 17
+},
 "terrasphere_bubble": {
 "$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
 "Icon": 10,
@@ -3391,6 +3519,122 @@
 "Released": true,
 "Comment": "",
 "SortOrder": 13
+},
+"terrasphere_electric_seed": {
+"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+"Icon": -1,
+"UsageType": 0,
+"States": [
+{
+"assembly": "PMDC, Version=0.8.11.0, Culture=neutral, PublicKeyToken=null",
+"type": "PMDC.Dungeon.EquipState"
+},
+{
+"assembly": "PMDC, Version=0.8.11.0, Culture=neutral, PublicKeyToken=null",
+"type": "PMDC.Dungeon.HeldState"
+}
+],
+"MaxStack": 0,
+"CannotDrop": false,
+"BagEffect": false,
+"Name": {
+"DefaultText": "Electric Seed",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 1
+},
+"terrasphere_grassy_seed": {
+"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+"Icon": -1,
+"UsageType": 0,
+"States": [
+{
+"assembly": "PMDC, Version=0.8.11.0, Culture=neutral, PublicKeyToken=null",
+"type": "PMDC.Dungeon.EquipState"
+},
+{
+"assembly": "PMDC, Version=0.8.11.0, Culture=neutral, PublicKeyToken=null",
+"type": "PMDC.Dungeon.HeldState"
+}
+],
+"MaxStack": 0,
+"CannotDrop": false,
+"BagEffect": false,
+"Name": {
+"DefaultText": "Grassy Seed",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 1
+},
+"terrasphere_misty_seed": {
+"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+"Icon": -1,
+"UsageType": 0,
+"States": [
+{
+"assembly": "PMDC, Version=0.8.11.0, Culture=neutral, PublicKeyToken=null",
+"type": "PMDC.Dungeon.EquipState"
+},
+{
+"assembly": "PMDC, Version=0.8.11.0, Culture=neutral, PublicKeyToken=null",
+"type": "PMDC.Dungeon.HeldState"
+}
+],
+"MaxStack": 0,
+"CannotDrop": false,
+"BagEffect": false,
+"Name": {
+"DefaultText": "Misty Seed",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 1
+},
+"terrasphere_psychic_seed": {
+"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+"Icon": -1,
+"UsageType": 0,
+"States": [
+{
+"assembly": "PMDC, Version=0.8.11.0, Culture=neutral, PublicKeyToken=null",
+"type": "PMDC.Dungeon.EquipState"
+},
+{
+"assembly": "PMDC, Version=0.8.11.0, Culture=neutral, PublicKeyToken=null",
+"type": "PMDC.Dungeon.HeldState"
+}
+],
+"MaxStack": 0,
+"CannotDrop": false,
+"BagEffect": false,
+"Name": {
+"DefaultText": "Psychic Seed",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 1
+},
+"terrasphere": {
+"$type": "RogueEssence.Data.ItemEntrySummary, RogueEssence",
+"Icon": 10,
+"UsageType": 1,
+"States": [],
+"MaxStack": -1,
+"CannotDrop": true,
+"BagEffect": false,
+"Name": {
+"DefaultText": "The Terrasphere",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 17
 }
 }
 }

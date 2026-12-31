@@ -56,6 +56,7 @@ function ResetTerrasphereRun()
 end
 
 SV.Terrasphere = {
+  Treasure = { Uses = 0 },
   CheckpointEnchantmentOffers = {Checkpoint = -1, Player = {}, Enemy = {}},
   EnemyEnchantments = {
     Collection = {},

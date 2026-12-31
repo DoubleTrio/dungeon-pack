@@ -111,7 +111,7 @@ function checkpoint.SelectEnemyEnchantment()
   if previous and not ENEMY_ENCHANTMENT_TESTING then return true end
   local test_ids
   if ENEMY_ENCHANTMENT_TESTING then
-    test_ids = { "LEFTOVERS_ENEMY", "HAX_ENEMY", "TACTICAL_ENEMY" }
+    test_ids = { "EXTREMELY_MOODY_ENEMY", "HEAVENLY_BLESSING_ENEMY", "HAX_ENEMY" }
   end
   local rows = enemy_enchantment_offers.GetForCheckpoint(test_ids)
   if not rows then

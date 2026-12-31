@@ -3,11 +3,11 @@
 "Object": {
 "$type": "RogueEssence.Data.StatusData, RogueEssence",
 "Name": {
-"DefaultText": "HAX",
+"DefaultText": "Weak Point",
 "LocalTexts": {}
 },
 "Desc": {
-"DefaultText": "This Pokémon has 1 extra critical-hit stage.",
+"DefaultText": "This Pokémon can land critical hits more easily",
 "LocalTexts": {}
 },
 "Released": true,

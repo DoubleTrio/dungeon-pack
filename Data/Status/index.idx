@@ -427,9 +427,27 @@
 "Comment": "",
 "SortOrder": 0
 },
-"terrasphere_hax": {
+"terrasphere_aftermath": {
 "Name": {
-"DefaultText": "HAX",
+"DefaultText": "Explode",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 0
+},
+"terrasphere_weak_point": {
+"Name": {
+"DefaultText": "Weak Point",
+"LocalTexts": {}
+},
+"Released": true,
+"Comment": "",
+"SortOrder": 0
+},
+"terrasphere_heavenly_blessing": {
+"Name": {
+"DefaultText": "Heavenly Blessing",
 "LocalTexts": {}
 },
 "Released": true,

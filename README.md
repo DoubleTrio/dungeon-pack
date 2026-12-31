@@ -5,7 +5,7 @@ A mod that adds more dungeons to base PMDO. Currently, 2 (one of them WIP) addit
 
  - **Wishmaker Cave** - A new, challenging roguelocke dungeon. May your wishes come true...  
 
- - **The Terrasphere** - The possibilties are endless... Mostly a dungeon focused on allowing whatever team you want to run
+ - **The Terrasphere** - The possibilties are endless... Can you weather this dungeon?
 
 ## Installation
 
@@ -30,14 +30,15 @@ A mod that adds more dungeons to base PMDO. Currently, 2 (one of them WIP) addit
 
 - **[Josha~!](https://www.youtube.com/@lerealjoshawott)** - Music for the Terrasphere trailer
   - **[Raise Up Your Bat (PMD Soundfont Remix)](https://www.youtube.com/watch?v=qugtXLaHdGg)** 
-## Code Resources
 
+## Resources
 
 - **[MistressNebula](github.com/435THz)** - Frostbite status + menu sample code + PMDO hard mode modifiers integrated into this project
 - **[Palika](https://github.com/Palikadude)** - Map status sprites like SE5_Wind
 
 - **[Enrique García Cota](https://github.com/kikito)** - **[Lua Beholder Library](https://github.com/kikito/beholder.lua/tree/master)**
 
+- **[https://www.bfxr.net/]** - Sound effect creation for moves
 ## Inspiration
 
 - Some components of the **The Terrasphere** was heavily influenced by [Slay the Spire 2](https://store.steampowered.com/app/2868840/Slay_the_Spire_2/) and the mod [Aram Mayhem](https://steamcommunity.com/workshop/filedetails/?id=3747501308) 
@@ -47,6 +48,7 @@ A mod that adds more dungeons to base PMDO. Currently, 2 (one of them WIP) addit
 
 - **[Miles Farber](https://github.com/MilesFarber/)** - **[Item Assets](https://github.com/MilesFarber/ItemCollab)**
 
+- There were also `itch.io` pixel art resources that I unfortunately forgot to keep track off that I remixed some assets/palette from... I apologize for not keeping track
 
 ## Changelog
 

@@ -92,6 +92,12 @@ function EnchantTools:OnUpgrade() end
 ---Summary
 -- Subscribe to all channels this service wants callbacks from
 function EnchantTools:Subscribe(med)
+    med:Subscribe("EnchantTools", EngineServiceEvents.DungeonSegmentStart, function()
+        -- check the total turns to handle segments!
+        if _DATA.Save.TotalTurns == 0 then
+            SV.Terrasphere.Treasure = { Uses = 0 }
+        end
+    end)
     med:Subscribe("EnchantTools", EngineServiceEvents.LoadSavedData,
         function() self.OnSaveLoad(self) end)
     med:Subscribe("EnchantTools", EngineServiceEvents.AddMenu,
